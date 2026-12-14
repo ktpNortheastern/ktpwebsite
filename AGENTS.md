@@ -52,6 +52,7 @@ The human reviews decisions, design changes, the CMS config and dependencies. Ev
 - No AI attribution: no Co-Authored-By trailer on commits, no "Generated with" line in PRs.
 - Commits use Conventional Commits with a scope, like `feat(members): add the hand art`. The body is one or two sentences on why.
 - PR descriptions use the template in `.github`.
+- Any PR that changes the UI has a before and after screenshot in its description. Upload the image to GitHub, don't commit it to the repo.
 
 ## Definition of done
 
