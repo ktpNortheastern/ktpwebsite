@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Button from "@/components/ui/Button";
-import { isMobileViewport } from "@/lib/isMobileViewport";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -179,7 +178,10 @@ export default function WhyRush() {
     }
 
     function sync() {
-      const shouldBeDesktop = !isMobileViewport();
+      // Pinned layout starts at lg, not md: between 768 and 1023 the
+      // side-by-side row left the cards ~169px wide and clipped half of
+      // each card, so tablets get the stacked phone layout.
+      const shouldBeDesktop = !window.matchMedia("(max-width: 1023px)").matches;
       if (shouldBeDesktop === isDesktopActive) return;
 
       cleanupDesktop?.();
@@ -202,9 +204,9 @@ export default function WhyRush() {
       ref={sectionRef}
       id="why-rush"
       data-snap-section
-      className="flex min-h-screen flex-col items-start gap-10 bg-navy px-6 py-16 md:h-screen md:flex-row md:items-center md:gap-16 md:pr-[100px] md:pl-[160px] md:py-0"
+      className="flex min-h-screen flex-col items-start gap-10 bg-navy px-6 py-16 md:px-16 lg:h-screen lg:flex-row lg:items-center lg:gap-16 lg:pr-[100px] lg:pl-[160px] lg:py-0"
     >
-      <div className="flex w-full shrink-0 flex-col gap-8 md:w-[275px]">
+      <div className="flex w-full shrink-0 flex-col gap-8 lg:w-[275px]">
         <h2 className="font-mono text-6xl font-bold leading-none text-white">
           Why
           <br />
@@ -213,14 +215,14 @@ export default function WhyRush() {
         <Button href="/members">Meet Our Brothers</Button>
       </div>
 
-      <div className="relative flex w-full flex-col gap-10 md:h-[400px] md:max-w-[770px] md:flex-1 md:gap-0 md:mx-auto md:overflow-hidden">
+      <div className="relative flex w-full flex-col gap-10 lg:h-[400px] lg:max-w-[770px] lg:flex-1 lg:gap-0 lg:mx-auto lg:overflow-hidden">
         {REASONS.map((reason, i) => (
           <div
             key={reason.title}
             ref={(el) => {
               if (el) cardRefs.current[i] = el;
             }}
-            className="static flex flex-col gap-4 overflow-hidden border border-white/10 bg-[#162841] p-6 md:absolute md:inset-0"
+            className="static flex flex-col gap-4 overflow-hidden border border-white/10 bg-[#162841] p-6 lg:absolute lg:inset-0"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={reason.image} alt="" className="h-[140px] w-full shrink-0 object-cover" />
