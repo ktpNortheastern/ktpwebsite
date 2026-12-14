@@ -5,7 +5,7 @@ import { ScrollSmoother } from "gsap/ScrollSmoother";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ClassFilterDropdown from "@/components/members/ClassFilterDropdown";
 import ClassSection from "@/components/members/ClassSection";
-import GridBackground from "@/components/ui/GridBackground";
+import CreationHandAscii from "@/components/ui/CreationHandAscii";
 
 export type ClassEntry = {
   slug: string;
@@ -95,13 +95,12 @@ export default function MembersView({ classes, membersByClass }: MembersViewProp
 
   return (
     <>
-      <GridBackground />
       {/* The intro copy lives here rather than in the server page component
           because the mock puts the class filter inside this text column. */}
       {/* pb-44 (not pb-6) reserves room below the row for the class dropdown's
           own opened list (7 rows ≈ 188px) so it doesn't overlap the first
           class section's heading underneath when clicked open. */}
-      <div className="flex items-start gap-6 px-6 pt-3 pb-44 md:px-[130px] md:pt-[42px]">
+      <div className="relative flex items-start gap-6 px-6 pt-3 pb-44 md:px-[130px] md:pt-[42px]">
         <div className="max-w-[440px]">
           {/* Steps down below sm because the padded parens make this string
               wide enough to force horizontal page overflow at 375px. */}
@@ -120,6 +119,13 @@ export default function MembersView({ classes, membersByClass }: MembersViewProp
             <ClassFilterDropdown classes={classes} value={selected} onSelect={handlePick} />
           </div>
         </div>
+        {/* Decorative art filling the empty right half of the intro, as in the
+            mock. lg+ only: below that it collides with the copy.
+            Absolute so its height never pushes the class sections down. */}
+        <CreationHandAscii
+          label=""
+          className="pointer-events-none absolute top-[42px] right-[10vw] hidden w-[clamp(220px,22vw,340px)] text-neutral-500 select-none lg:block"
+        />
       </div>
 
       {classes.map((cls, index) => (
