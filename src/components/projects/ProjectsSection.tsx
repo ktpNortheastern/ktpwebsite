@@ -160,7 +160,7 @@ function ProjectShowcase() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-white/60 backdrop-blur-sm [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_100%)]"
         />
-        <div className="relative z-10 min-h-0 w-full flex-1 overflow-hidden">
+        <div className="relative z-10 aspect-[4/3] min-h-0 w-full overflow-hidden md:aspect-auto md:flex-1">
           <FeaturedImage key={active.slug} src={active.image} />
         </div>
         <div className="relative z-10">
