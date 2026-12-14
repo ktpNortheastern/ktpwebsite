@@ -35,12 +35,13 @@ This Next.js version may differ from what you know. Read the guides in `node_mod
 
 ## Content and the CMS
 
-- Brothers edit `content/` through the CMS at `/admin`, which commits straight to `main`. Don't hand-edit content files unless the task is about content.
+- Brothers edit `content/` through the CMS at `/admin`, which commits straight to `main`. Don't hand-edit content files.
+- Never change content problems yourself (copy, names, typos), even an obvious one. File an issue with the `content` label so a brother fixes it in the CMS.
 - A new or renamed field goes in `public/admin/config.yml` and in the code that reads it, in the same PR.
 
 ## The human owns decisions
 
-Every PR description has a Decisions section: what was chosen, the alternative, and what the human should check.
+Every PR lists its decisions in the technical details: what was chosen, the alternative, and what the human should check.
 
 The human reviews decisions, design changes, the CMS config and dependencies. Everything else they can skim.
 
@@ -51,8 +52,18 @@ The human reviews decisions, design changes, the CMS config and dependencies. Ev
 - Never force push, rewrite history or push to main without asking first.
 - No AI attribution: no Co-Authored-By trailer on commits, no "Generated with" line in PRs.
 - Commits use Conventional Commits with a scope, like `feat(members): add the hand art`. The body is one or two sentences on why.
-- PR descriptions use the template in `.github`.
-- Any PR that changes the UI has a before and after screenshot in its description. Upload the image to GitHub, don't commit it to the repo.
+
+## Issues and PRs
+
+PRs use `.github/pull_request_template.md` and issues use `.github/ISSUE_TEMPLATE/`. Both have the same shape:
+
+- **Signed header.** The first line says who wrote it and who it's for, like **Claude → Jerome**.
+- **A top section for humans, readable in 30 seconds.** Summary (1 or 2 plain sentences, no file paths or jargon), What changed or What's needed (3 to 5 bullets about what users see), How to check (one line), and Screenshots.
+- **Screenshots.** Any PR or issue about the UI has a before and after screenshot. Upload the image to GitHub, don't commit it to the repo.
+- **Technical details collapsed.** Files, root cause, approach, alternatives, decisions and follow-ups go inside `<details><summary>Technical details</summary>`.
+- **Titles describe what users see**, after the Conventional Commits prefix, like `fix(members): show every class on phones`, not `fix(members): refactor ClassSection`.
+- **Too big to summarize?** If the summary needs more than 2 sentences, split the issue or PR.
+- **Labels:** `bug`, `mobile`, `design`, `a11y`, `content`, `perf`.
 
 ## Definition of done
 

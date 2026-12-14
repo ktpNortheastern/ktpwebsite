@@ -1,15 +1,23 @@
-## What
-One or two plain sentences on what this PR does.
+**Claude → Jerome**
 
-## Why
-The reason, with a link to the issue, mock or feedback if there is one.
+**Summary:** 1 or 2 plain sentences on what users will notice. No file paths or jargon. Add `Closes #N` if it closes an issue.
 
-## How to check
-- Commands to run or steps to click through.
-- Screenshots for any UI change.
+**What changed:**
+- 3 to 5 bullets about what users see.
+
+**How to check:** one line, like "Open /members on a phone and tap a class."
+
+**Screenshots:** before and after for any UI change. Delete if none.
+
+<details><summary>Technical details</summary>
+
+## Files and approach
+What changed in the code and why it was done this way.
 
 ## Decisions
 For each choice: what was chosen, the alternative, and what the reviewer should check. Write "None" if there were none.
 
-## Notes
+## Follow-ups
 Risks and anything left for later. Delete if empty.
+
+</details>
