@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import PlaceholderImage from "@/components/ui/PlaceholderImage";
 import { isCoarsePointer } from "@/lib/isTouchDevice";
 
@@ -57,6 +57,13 @@ export default function MemberCard({
   // hotlinking, so without this a broken one shows the browser's own
   // broken-image icon instead of matching every other card's gray box.
   const [photoFailed, setPhotoFailed] = useState(false);
+  // onError alone misses images that already failed before hydration (the
+  // server-rendered <img> starts loading immediately, so a fast 403 fires
+  // its error event before React attaches the handler). Catch those by
+  // checking the element's settled state when React attaches it.
+  const checkAlreadyFailed = useCallback((img: HTMLImageElement | null) => {
+    if (img && img.complete && img.naturalWidth === 0) setPhotoFailed(true);
+  }, []);
   const hasLinks = Boolean(linkedin || email);
   const showPhoto = Boolean(photo) && !photoFailed;
 
@@ -104,13 +111,14 @@ export default function MemberCard({
         {showPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
+            ref={checkAlreadyFailed}
             src={photo}
             alt={name}
             onError={() => setPhotoFailed(true)}
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
-          <PlaceholderImage n={index + 1} className="absolute inset-0 h-full w-full" />
+          <PlaceholderImage n={index + 1} className="absolute inset-0 h-full w-full max-sm:items-start max-sm:pt-6" />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-navy/0 to-navy/20" />
       </div>
