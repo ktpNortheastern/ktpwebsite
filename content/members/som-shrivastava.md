@@ -1,6 +1,6 @@
 ---
 name: Som Shrivastava
-photo: /images/uploads/som-shrivastava.png
+photo: /images/uploads/som-shrivastava.jpg
 major: CS + Math
 classYear: "27"
 class: gamma
