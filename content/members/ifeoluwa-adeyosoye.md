@@ -1,5 +1,5 @@
 ---
-name: "Ifeoluwa Adeyosoye "
+name: "Ifeoluwa Adeyosoye"
 photo: /images/uploads/ifeoluwa-adeyosoye.jpg
 major: Computer Science
 classYear: "28"
