@@ -50,7 +50,7 @@ The reviewer looks closely at decisions, design changes, the CMS config and depe
 - Ask before adding a dependency or changing anything outside this repo.
 - No secrets in the repo. Never swallow errors.
 - Never force push, rewrite history or push to main without asking first.
-- No Co-Authored-By trailers on commits and no "Generated with" footer in PRs. AI use goes in the PR's AI usage section instead.
+- No Co-Authored-By trailers on commits and no "Generated with" footer in PRs.
 - Commits use Conventional Commits with a scope, like `feat(members): add the hand art`. The body is one or two sentences on why.
 
 ## Issues and PRs
@@ -62,7 +62,6 @@ PRs use `.github/pull_request_template.md` and issues use `.github/ISSUE_TEMPLAT
 - **Short.** The summary is 1 or 2 plain sentences about what users notice, no file paths. If it needs more, split the PR.
 - **Screenshots.** Any visible change gets a before and after at phone and desktop width. Upload images to GitHub (`gh pr create --attach ./after.png`), don't commit them.
 - **Don't list routine checks.** CI runs lint, types and build, so don't repeat that they passed. Do mention anything you checked by hand that CI can't, like how it looks on a phone.
-- **Disclose AI use** in the AI usage section: the tool and how much it did.
 - **Titles describe what users see**, after the Conventional Commits prefix, like `fix(members): show every class on phones`, not `fix(members): refactor ClassSection`.
 - **Labels:** `bug`, `mobile`, `design`, `a11y`, `content`, `perf`.
 

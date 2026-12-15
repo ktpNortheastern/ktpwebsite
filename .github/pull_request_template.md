@@ -18,7 +18,3 @@ Keep it short: the diff already shows the files.
 ## Notes for the reviewer
 
 <!-- Optional. Decisions you made and the alternative, anything you're unsure about, and anything you checked by hand that CI can't. Delete if empty. -->
-
-## AI usage
-
-<!-- Which tool, and how much of the work it did. For example: "Claude Code wrote the code. I read every file and checked it on my phone." Write "None" if you didn't use AI. -->
