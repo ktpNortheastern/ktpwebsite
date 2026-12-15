@@ -5,4 +5,5 @@ major: Computer Science
 classYear: "29"
 class: epsilon
 status: Active
+linkedin: https://www.linkedin.com/in/maxsiebengartner/
 ---
