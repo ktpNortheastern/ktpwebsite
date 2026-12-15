@@ -1,23 +1,24 @@
-**Claude → Jerome**
+<!--
+Write this in your own words, or edit what your agent drafted until it sounds like you.
+Keep it short: the diff already shows the files.
+-->
 
-**Summary:** 1 or 2 plain sentences on what users will notice. No file paths or jargon. Add `Closes #N` if it closes an issue.
+## Summary
 
-**What changed:**
-- 3 to 5 bullets about what users see.
+<!-- 1 or 2 plain sentences: what visitors or brothers will notice, and why. Add "Closes #N" if it closes an issue. -->
 
-**How to check:** one line, like "Open /members on a phone and tap a class."
+## Screenshots
 
-**Screenshots:** before and after for any UI change. Delete if none.
+<!-- Before and after, at phone and desktop width, for any visible change. Delete this section if nothing visible changed. -->
 
-<details><summary>Technical details</summary>
+## How to check
 
-## Files and approach
-What changed in the code and why it was done this way.
+<!-- Steps a reviewer can follow, like "Open /members on a phone and tap a class." -->
 
-## Decisions
-For each choice: what was chosen, the alternative, and what the reviewer should check. Write "None" if there were none.
+## Notes for the reviewer
 
-## Follow-ups
-Risks and anything left for later. Delete if empty.
+<!-- Optional. Decisions you made and the alternative, anything you're unsure about, and anything you checked by hand that CI can't. Delete if empty. -->
 
-</details>
+## AI usage
+
+<!-- Which tool, and how much of the work it did. For example: "Claude Code wrote the code. I read every file and checked it on my phone." Write "None" if you didn't use AI. -->

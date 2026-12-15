@@ -1,29 +1,23 @@
 ---
 name: Issue
-about: A bug, design problem or content fix, in the shape every issue uses
+about: A bug, design problem or content fix
 labels: []
 ---
 
-**Claude → Jerome**
+<!-- Describe the problem in your own words. If an agent drafted this, edit it down until it does. -->
 
-**Summary:** 1 or 2 plain sentences on the problem as a user sees it. No file paths or jargon.
+## Problem
 
-**What's needed:**
-- 3 to 5 bullets about what users should see once it's fixed.
+<!-- 1 or 2 plain sentences on what a visitor or brother sees, and where. -->
 
-**How to check:** one line, like "Open /gallery on a phone and scroll to the bottom."
+## Screenshots
 
-**Screenshots:** what it looks like now, and the mock if there is one. Delete if none.
+<!-- What it looks like now, and a mock if there is one. Delete if none. -->
 
-<details><summary>Technical details</summary>
+## What done looks like
 
-## Where and why
-Files involved and the root cause, if known.
+<!-- A few bullets on what should be true once it's fixed. -->
 
-## Approach
-How to fix it, and the alternatives.
+## Notes
 
-## Follow-ups
-Anything related but out of scope. Delete if empty.
-
-</details>
+<!-- Optional. Where in the code it lives, the likely cause, ideas for a fix. Delete if empty. -->
