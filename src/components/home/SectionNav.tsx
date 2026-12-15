@@ -174,7 +174,7 @@ export default function SectionNav() {
   return (
     <nav
       aria-label="Section navigation"
-      className={`pointer-events-none fixed top-1/2 left-6 z-40 hidden -translate-y-1/2 flex-col items-start gap-3 transition-opacity duration-500 md:flex ${
+      className={`pointer-events-none fixed top-1/2 left-6 z-40 hidden -translate-y-1/2 flex-col items-start gap-3 transition-opacity duration-500 lg:flex ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >

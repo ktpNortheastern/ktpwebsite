@@ -21,9 +21,10 @@ type ClassSectionProps = {
 // Five across at lg is the mock's grid — it puts the cards at roughly their
 // native 232px on a 1448px screen. Column counts step down from there so the
 // cards never get narrower than that ratio: md tops out at 4 because the
-// 130px gutters only leave ~508px there.
+// 130px gutters only leave ~508px there. Phones get 2 across: at 3 the
+// ~119px cards truncated nearly every name and role.
 const BREAKPOINTS: { cols: number; wrapperClass: string }[] = [
-  { cols: 3, wrapperClass: "grid grid-cols-3 sm:hidden" },
+  { cols: 2, wrapperClass: "grid grid-cols-2 sm:hidden" },
   { cols: 4, wrapperClass: "hidden sm:grid sm:grid-cols-4 lg:hidden" },
   { cols: 5, wrapperClass: "hidden lg:grid lg:grid-cols-5" },
 ];

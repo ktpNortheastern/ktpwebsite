@@ -29,50 +29,79 @@ function randomWord(length: number): string {
  */
 export default function Statement() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const wordRefs = useRef<HTMLSpanElement[]>([]);
 
   useIsomorphicLayoutEffect(() => {
     const section = sectionRef.current;
+    const heading = headingRef.current;
     const wordEls = wordRefs.current;
-    if (!section || !wordEls.length) return;
+    if (!section || !heading || !wordEls.length) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const showSentence = () =>
       wordEls.forEach((el, i) => {
         el.textContent = WORDS[i];
         el.style.opacity = "1";
       });
-      return;
-    }
 
-    wordEls.forEach((el, i) => {
-      el.textContent = randomWord(WORDS[i].length);
-      el.style.opacity = "0.25";
+    const mm = gsap.matchMedia();
+
+    // Phones and reduced motion: the sentence is readable from the start.
+    // A pinned scrub on a phone held the page still for ~1,170px of thumb
+    // scrolling while showing random letters, so phones just get a single
+    // fade-in the first time the sentence scrolls into view.
+    mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+      showSentence();
+      gsap.from(heading, {
+        autoAlpha: 0,
+        y: 16,
+        duration: 0.9,
+        ease: "expo.out",
+        scrollTrigger: { trigger: section, start: "top 75%", once: true },
+      });
     });
+    mm.add("(prefers-reduced-motion: reduce)", showSentence);
 
-    const st = ScrollTrigger.create({
-      trigger: section,
-      start: "top top",
-      end: () => `+=${wordEls.length * DISTANCE_PER_WORD}`,
-      pin: true,
-      scrub: 0.3,
-      onUpdate: (self) => {
-        const activeIndex = Math.floor(self.progress * wordEls.length);
+    mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      const placeholders = WORDS.map((w) => randomWord(w.length));
+
+      // Every word's state is derived from progress on every update, so a
+      // fast flick or a snap jump that skips intermediate progress values
+      // can never leave a word stuck scrambled.
+      const render = (progress: number) => {
+        const activeIndex = progress >= 1 ? wordEls.length : Math.floor(progress * wordEls.length);
         wordEls.forEach((el, i) => {
           if (i < activeIndex) {
             el.textContent = WORDS[i];
             el.style.opacity = "1";
           } else if (i === activeIndex) {
-            // Only the word currently under the scrub keeps flickering —
-            // words not yet reached hold their one static placeholder
-            // (set once, above) instead of all flickering in a mass at once.
+            // Only the word under the scrub flickers; words not yet
+            // reached hold one static placeholder instead of all
+            // flickering at once.
             el.textContent = randomWord(WORDS[i].length);
             el.style.opacity = "0.6";
+          } else {
+            el.textContent = placeholders[i];
+            el.style.opacity = "0.25";
           }
         });
-      },
+      };
+
+      render(0);
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: () => `+=${wordEls.length * DISTANCE_PER_WORD}`,
+        pin: true,
+        scrub: 0.3,
+        onUpdate: (self) => render(self.progress),
+        onLeave: () => render(1),
+      });
+
+      return showSentence;
     });
 
-    return () => st.kill();
+    return () => mm.revert();
   }, []);
 
   return (
@@ -86,11 +115,17 @@ export default function Statement() {
         tone="light"
         className="[mask-image:linear-gradient(to_bottom,transparent,black_45%)]"
       />
-      <h2 className="max-w-5xl text-center font-mono text-5xl font-bold leading-tight text-white md:text-[100px] md:leading-none">
+      {/* The animated word spans are hidden from assistive tech; the
+          heading's label always carries the real sentence. */}
+      <h2
+        ref={headingRef}
+        aria-label={WORDS.join(" ")}
+        className="max-w-5xl text-center font-mono text-5xl font-bold leading-tight text-white md:text-[100px] md:leading-none">
         {WORDS.reduce<ReactNode[]>((acc, word, i) => {
           acc.push(
             <span
               key={i}
+              aria-hidden
               ref={(el) => {
                 if (el) wordRefs.current[i] = el;
               }}

@@ -160,7 +160,7 @@ function ProjectShowcase() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-white/60 backdrop-blur-sm [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_100%)]"
         />
-        <div className="relative z-10 min-h-0 w-full flex-1 overflow-hidden">
+        <div className="relative z-10 aspect-[4/3] min-h-0 w-full overflow-hidden md:aspect-auto md:flex-1">
           <FeaturedImage key={active.slug} src={active.image} />
         </div>
         <div className="relative z-10">
@@ -252,10 +252,13 @@ function TabRow({ project, onSelect }: { project: ProjectTab; onSelect: () => vo
       ) : (
         <span aria-hidden className="relative z-10 h-[37px] w-20 shrink-0 bg-[#d9d9d9]" />
       )}
-      <span className="relative z-10 flex flex-1 items-center justify-between font-sans text-sm whitespace-nowrap text-black">
-        <span>{project.index}</span>
-        <span>{project.label}</span>
-        <span>{project.year}</span>
+      {/* Fixed slots for index and year with a real gap between all three:
+          a bare justify-between let a long label ("KTP WEBSITE REDESIGN")
+          run straight into its neighbors on phones. */}
+      <span className="relative z-10 flex min-w-0 flex-1 items-center gap-3 font-sans text-sm whitespace-nowrap text-black">
+        <span className="shrink-0">{project.index}</span>
+        <span className="min-w-0 flex-1 text-center leading-tight whitespace-normal sm:truncate sm:whitespace-nowrap">{project.label}</span>
+        <span className="shrink-0">{project.year}</span>
       </span>
     </button>
   );
