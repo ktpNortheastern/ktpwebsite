@@ -1,6 +1,6 @@
 ---
 name: Phoebe Tan
-photo: /images/uploads/phoebe-tan.jpg
+photo: /images/uploads/phoebe-tan-2026.jpg
 major: Computer Science
 classYear: "29"
 class: executive-board
