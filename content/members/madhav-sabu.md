@@ -1,8 +1,8 @@
 ---
 name: Madhav Sabu
 photo: /images/uploads/epsilon/madhav-sabu.jpg
-major: ""
-classYear: ""
+major: DS + Business
+classYear: "29"
 class: epsilon
 status: Active
 ---

@@ -1,8 +1,8 @@
 ---
 name: Anna Vizitiu
 photo: /images/uploads/epsilon/anna-vizitiu.jpg
-major: ""
-classYear: ""
+major: CS + Econ
+classYear: "29"
 class: epsilon
 status: Active
 ---

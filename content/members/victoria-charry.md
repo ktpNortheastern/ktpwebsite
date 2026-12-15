@@ -1,8 +1,8 @@
 ---
 name: Victoria Charry
 photo: /images/uploads/epsilon/victoria-charry.jpg
-major: ""
-classYear: ""
+major: DS + AI
+classYear: "28"
 class: epsilon
 status: Active
 ---
