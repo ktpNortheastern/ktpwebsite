@@ -5,4 +5,5 @@ major: DS + Business
 classYear: "29"
 class: epsilon
 status: Active
+linkedin: https://www.linkedin.com/in/madhavsabu/
 ---
