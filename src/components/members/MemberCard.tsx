@@ -124,11 +124,28 @@ export default function MemberCard({
       </div>
 
       <div className="absolute inset-x-3 bottom-2 flex flex-col bg-gradient-to-t from-navy from-20% to-transparent px-2 pt-8 pb-2">
-        <figcaption className="line-clamp-2 font-sans text-base leading-tight font-medium text-white sm:truncate">
-          {name}
-          {greekLetter ? ` ${greekLetter}` : ""}
-        </figcaption>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="flex items-start justify-between gap-2">
+          <figcaption className="line-clamp-2 font-sans text-base leading-tight font-medium text-white sm:truncate">
+            {name}
+            {greekLetter ? ` ${greekLetter}` : ""}
+          </figcaption>
+          {/* Phones only: hints that the card opens on tap, and turns into
+              an × once it has. */}
+          <span
+            aria-hidden
+            className={`shrink-0 font-mono text-lg leading-none text-white/80 transition-transform duration-200 sm:hidden ${revealed ? "rotate-45" : ""}`}
+          >
+            +
+          </span>
+        </div>
+        {/* Phones show just the photo and name, so two cards fit across
+            without the tags covering most of each face. A tap reveals the
+            major and class (and links, below); sm and up always show them. */}
+        <div
+          className={`flex flex-wrap gap-2 overflow-hidden transition-[max-height,margin-top,opacity] duration-200 ease-out sm:mt-2 sm:max-h-none sm:opacity-100 ${
+            revealed ? "mt-2 max-h-32 opacity-100" : "mt-0 max-h-0 opacity-0"
+          }`}
+        >
           <span className="bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
             {major}
           </span>
