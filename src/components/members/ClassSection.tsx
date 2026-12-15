@@ -106,6 +106,7 @@ export default function ClassSection({
                         pledgeClass={member.pledgeClass}
                         linkedin={member.linkedin}
                         email={member.email}
+                        namesOnly={slug === "executive-board"}
                       />
                     ),
                   )}

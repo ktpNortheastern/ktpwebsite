@@ -15,6 +15,9 @@ type MemberCardProps = {
   pledgeClass?: string;
   linkedin?: string;
   email?: string;
+  // Executive Board cards show just the role, photo and name. Majors, years
+  // and links are on each officer's own card in their pledge class.
+  namesOnly?: boolean;
 };
 
 // Executive Board only — their pledge class shown as a lowercase Greek
@@ -47,6 +50,7 @@ export default function MemberCard({
   pledgeClass,
   linkedin,
   email,
+  namesOnly = false,
 }: MemberCardProps) {
   const [revealed, setRevealed] = useState(false);
   const greekLetter = pledgeClass ? GREEK_LETTERS[pledgeClass] : undefined;
@@ -105,54 +109,60 @@ export default function MemberCard({
           </figcaption>
           {/* Phones only: hints that the card opens on tap, and turns into
               an × once it has. */}
-          <span
-            aria-hidden
-            className={`shrink-0 font-mono text-lg leading-none text-white/80 transition-transform duration-200 sm:hidden ${revealed ? "rotate-45" : ""}`}
-          >
-            +
-          </span>
+          {!namesOnly && (
+            <span
+              aria-hidden
+              className={`shrink-0 font-mono text-lg leading-none text-white/80 transition-transform duration-200 sm:hidden ${revealed ? "rotate-45" : ""}`}
+            >
+              +
+            </span>
+          )}
         </div>
-        {/* Phones show just the photo and name, so two cards fit across
-            without the tags covering most of each face. A tap reveals the
-            major and class (and links, below); sm and up always show them. */}
-        <div
-          className={`flex flex-wrap gap-2 overflow-hidden transition-[max-height,margin-top,opacity] duration-200 ease-out sm:mt-2 sm:max-h-none sm:opacity-100 ${
-            revealed ? "mt-2 max-h-32 opacity-100" : "mt-0 max-h-0 opacity-0"
-          }`}
-        >
-          <span className="bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
-            {major}
-          </span>
-          <span className="bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
-            Class of {classYear}
-          </span>
-        </div>
+        {!namesOnly && (
+          <>
+            {/* Phones show just the photo and name, so two cards fit across
+                without the tags covering most of each face. A tap reveals the
+                major and class (and links, below); sm and up always show them. */}
+            <div
+              className={`flex flex-wrap gap-2 overflow-hidden transition-[max-height,margin-top,opacity] duration-200 ease-out sm:mt-2 sm:max-h-none sm:opacity-100 ${
+                revealed ? "mt-2 max-h-32 opacity-100" : "mt-0 max-h-0 opacity-0"
+              }`}
+            >
+              <span className="bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
+                {major}
+              </span>
+              <span className="bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
+                Class of {classYear}
+              </span>
+            </div>
 
-        {/* Always mounted (once hasLinks) so the height transition below
-            has something to animate between — a conditionally-rendered
-            row can't transition in on mount. */}
-        {hasLinks && (
-          <div
-            className={`flex items-center gap-3 overflow-hidden transition-[max-height,margin-top,opacity] duration-200 ease-out ${
-              revealed ? "mt-2 max-h-6 opacity-100" : "mt-0 max-h-0 opacity-0"
-            }`}
-          >
-            {linkedin && (
-              <a
-                href={linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${name} on LinkedIn`}
+            {/* Always mounted (once hasLinks) so the height transition below
+                has something to animate between — a conditionally-rendered
+                row can't transition in on mount. */}
+            {hasLinks && (
+              <div
+                className={`flex items-center gap-3 overflow-hidden transition-[max-height,margin-top,opacity] duration-200 ease-out ${
+                  revealed ? "mt-2 max-h-6 opacity-100" : "mt-0 max-h-0 opacity-0"
+                }`}
               >
-                <LinkedInIcon />
-              </a>
+                {linkedin && (
+                  <a
+                    href={linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${name} on LinkedIn`}
+                  >
+                    <LinkedInIcon />
+                  </a>
+                )}
+                {email && (
+                  <a href={`mailto:${email}`} aria-label={`Email ${name}`}>
+                    <MailIcon />
+                  </a>
+                )}
+              </div>
             )}
-            {email && (
-              <a href={`mailto:${email}`} aria-label={`Email ${name}`}>
-                <MailIcon />
-              </a>
-            )}
-          </div>
+          </>
         )}
       </div>
     </figure>
