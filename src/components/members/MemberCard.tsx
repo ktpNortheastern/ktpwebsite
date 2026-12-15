@@ -18,7 +18,7 @@ type MemberCardProps = {
 
 // Executive Board only — their pledge class shown as a lowercase Greek
 // letter right after their name, instead of repeating the class name.
-const GREEK_LETTERS: Record<string, string> = {
+export const GREEK_LETTERS: Record<string, string> = {
   alpha: "α",
   beta: "β",
   gamma: "γ",

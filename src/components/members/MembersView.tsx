@@ -29,6 +29,12 @@ export type MemberEntry = {
   linkedin?: string;
   email?: string;
   order?: number;
+  // Executive Board only: a photo of this officer with their co-officers
+  // (the e-board members with the same role). When set, they share one card.
+  coPhoto?: string;
+  // Filled in by the members page, not the CMS: the other officers sharing
+  // this one's card. Present only on the first officer of a shared card.
+  coMembers?: MemberEntry[];
 };
 
 type MembersViewProps = {

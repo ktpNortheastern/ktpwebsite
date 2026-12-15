@@ -1,3 +1,4 @@
+import CoOfficerCard from "@/components/members/CoOfficerCard";
 import MemberCard from "@/components/members/MemberCard";
 import type { MemberEntry } from "@/components/members/MembersView";
 
@@ -84,20 +85,30 @@ export default function ClassSection({
               const fillerCount = remainder === 0 ? 0 : cols - remainder;
               return (
                 <div key={cols} className={wrapperClass}>
-                  {members.map((member, i) => (
-                    <MemberCard
-                      key={member.slug}
-                      index={i}
-                      name={member.name}
-                      photo={member.photo}
-                      major={member.major}
-                      classYear={member.classYear}
-                      role={member.role}
-                      pledgeClass={member.pledgeClass}
-                      linkedin={member.linkedin}
-                      email={member.email}
-                    />
-                  ))}
+                  {members.map((member, i) =>
+                    member.coMembers && member.coPhoto ? (
+                      <CoOfficerCard
+                        key={member.slug}
+                        index={i}
+                        role={member.role}
+                        photo={member.coPhoto}
+                        people={[member, ...member.coMembers]}
+                      />
+                    ) : (
+                      <MemberCard
+                        key={member.slug}
+                        index={i}
+                        name={member.name}
+                        photo={member.photo}
+                        major={member.major}
+                        classYear={member.classYear}
+                        role={member.role}
+                        pledgeClass={member.pledgeClass}
+                        linkedin={member.linkedin}
+                        email={member.email}
+                      />
+                    ),
+                  )}
                   {Array.from({ length: fillerCount }, (_, i) => (
                     <EmptySlot key={i} />
                   ))}

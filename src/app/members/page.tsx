@@ -27,6 +27,35 @@ function lastNameKey(fullName: string): string {
   return (parts[parts.length - 1] ?? fullName).toLowerCase();
 }
 
+// Co-officers share one Executive Board card when they have a photo
+// together: e-board members with the same role (ignoring case and spaces)
+// collapse into the first of them in `order`, which carries the rest in
+// `coMembers`. Without a co-officer photo they keep separate cards, since a
+// shared card would have no photo that shows both of them.
+function groupCoOfficers(bucket: MemberEntry[]): MemberEntry[] {
+  const groups = new Map<string, MemberEntry[]>();
+  for (const member of bucket) {
+    const key = member.role?.trim().toLowerCase();
+    if (key) groups.set(key, [...(groups.get(key) ?? []), member]);
+  }
+  const absorbed = new Set<MemberEntry>();
+  const result: MemberEntry[] = [];
+  for (const member of bucket) {
+    if (absorbed.has(member)) continue;
+    const key = member.role?.trim().toLowerCase();
+    const group = key ? (groups.get(key) ?? []) : [];
+    const coPhoto = group.find((m) => m.coPhoto)?.coPhoto;
+    if (group.length > 1 && coPhoto) {
+      const [, ...rest] = group;
+      rest.forEach((m) => absorbed.add(m));
+      result.push({ ...member, coPhoto, coMembers: rest });
+    } else {
+      result.push(member);
+    }
+  }
+  return result;
+}
+
 export default function MembersPage() {
   const classes = getCollection<Omit<ClassEntry, "slug">>("classes");
   const members = getCollection<Omit<MemberEntry, "slug">>("members");
@@ -57,6 +86,7 @@ export default function MembersPage() {
   for (const [slug, bucket] of Object.entries(membersByClass)) {
     if (slug === MANUAL_ORDER_SLUG) {
       bucket.sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity));
+      membersByClass[slug] = groupCoOfficers(bucket);
     } else {
       bucket.sort((a, b) => lastNameKey(a.name).localeCompare(lastNameKey(b.name)));
     }

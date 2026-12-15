@@ -89,6 +89,11 @@ collections:
         display_fields: ["name"]
         required: false
         hint: "Executive Board only. Their original class. They show up under Executive Board (with this class as a small Greek letter on the card) and also under this class. Leave blank for everyone else."
+      - label: "Co-Officer Photo"
+        name: "coPhoto"
+        widget: "image"
+        required: false
+        hint: "Executive Board only. A photo of this officer with their co-officer(s), the e-board members who share their exact Role. With one, they share a single card. Add it to just one of them. Leave blank to keep separate cards."
       - {
           label: "LinkedIn URL",
           name: "linkedin",
