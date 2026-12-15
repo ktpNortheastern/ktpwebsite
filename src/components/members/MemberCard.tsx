@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import PlaceholderImage from "@/components/ui/PlaceholderImage";
 import { isCoarsePointer } from "@/lib/isTouchDevice";
 
@@ -57,6 +57,13 @@ export default function MemberCard({
   // hotlinking, so without this a broken one shows the browser's own
   // broken-image icon instead of matching every other card's gray box.
   const [photoFailed, setPhotoFailed] = useState(false);
+  // onError alone misses images that already failed before hydration (the
+  // server-rendered <img> starts loading immediately, so a fast 403 fires
+  // its error event before React attaches the handler). Catch those by
+  // checking the element's settled state when React attaches it.
+  const checkAlreadyFailed = useCallback((img: HTMLImageElement | null) => {
+    if (img && img.complete && img.naturalWidth === 0) setPhotoFailed(true);
+  }, []);
   const hasLinks = Boolean(linkedin || email);
   const showPhoto = Boolean(photo) && !photoFailed;
 
@@ -86,7 +93,7 @@ export default function MemberCard({
       )}
 
       {role && (
-        <p className="shrink-0 truncate text-center font-sans text-base font-medium uppercase text-black">
+        <p className="line-clamp-2 shrink-0 text-center font-sans text-sm leading-tight font-medium uppercase text-black sm:truncate sm:text-base">
           {role}
         </p>
       )}
@@ -104,23 +111,41 @@ export default function MemberCard({
         {showPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
+            ref={checkAlreadyFailed}
             src={photo}
             alt={name}
             onError={() => setPhotoFailed(true)}
             className="absolute inset-0 h-full w-full object-cover"
           />
         ) : (
-          <PlaceholderImage n={index + 1} className="absolute inset-0 h-full w-full" />
+          <PlaceholderImage n={index + 1} className="absolute inset-0 h-full w-full max-sm:items-start max-sm:pt-6" />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-navy/0 to-navy/20" />
       </div>
 
       <div className="absolute inset-x-3 bottom-2 flex flex-col bg-gradient-to-t from-navy from-20% to-transparent px-2 pt-8 pb-2">
-        <figcaption className="truncate font-sans text-base font-medium text-white">
-          {name}
-          {greekLetter ? ` ${greekLetter}` : ""}
-        </figcaption>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="flex items-start justify-between gap-2">
+          <figcaption className="line-clamp-2 font-sans text-base leading-tight font-medium text-white sm:truncate">
+            {name}
+            {greekLetter ? ` ${greekLetter}` : ""}
+          </figcaption>
+          {/* Phones only: hints that the card opens on tap, and turns into
+              an × once it has. */}
+          <span
+            aria-hidden
+            className={`shrink-0 font-mono text-lg leading-none text-white/80 transition-transform duration-200 sm:hidden ${revealed ? "rotate-45" : ""}`}
+          >
+            +
+          </span>
+        </div>
+        {/* Phones show just the photo and name, so two cards fit across
+            without the tags covering most of each face. A tap reveals the
+            major and class (and links, below); sm and up always show them. */}
+        <div
+          className={`flex flex-wrap gap-2 overflow-hidden transition-[max-height,margin-top,opacity] duration-200 ease-out sm:mt-2 sm:max-h-none sm:opacity-100 ${
+            revealed ? "mt-2 max-h-32 opacity-100" : "mt-0 max-h-0 opacity-0"
+          }`}
+        >
           <span className="bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
             {major}
           </span>

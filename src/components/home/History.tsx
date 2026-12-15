@@ -289,6 +289,10 @@ export default function History() {
         </h2>
       </div>
 
+      {/* Below md this is a real swipeable strip (w-full + overflow-x-auto,
+          snapping each photo to the left edge); w-max there made the track
+          exactly as wide as its content, so it never scrolled and photos
+          2-7 were unreachable. */}
       {/* No gap between photos — once resolved, the reel reads as one
           continuous strip, not spaced-out cards. Fixed pixel size (not a
           CSS aspect-ratio class alone) as a real fallback: JS overrides
@@ -300,13 +304,13 @@ export default function History() {
           intrinsic content needed instead of a real photo-sized box. */}
       <div
         ref={trackRef}
-        className="flex w-max shrink-0 items-center overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:overflow-visible md:px-0"
+        className="flex w-full shrink-0 snap-x snap-mandatory scroll-px-6 items-center gap-3 overflow-x-auto overscroll-x-contain px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:w-max md:snap-none md:gap-0 md:overflow-visible md:px-0"
       >
         {/* z-10 keeps the hero painting above the satellites once it grows
             past them mid-scroll — flex items honor z-index even without an
             explicit `position`, so this alone is enough, no stacking
             context hack needed. */}
-        <div ref={heroRef} className="z-10 aspect-[3/2] w-[85vw] max-w-[500px] shrink-0">
+        <div ref={heroRef} className="z-10 aspect-[3/2] w-[85vw] max-w-[500px] shrink-0 snap-start">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={HERO_IMAGE} alt="" className="h-full w-full object-cover" />
         </div>
@@ -316,7 +320,7 @@ export default function History() {
             ref={(el) => {
               if (el) satelliteRefs.current[i] = el;
             }}
-            className="z-0 aspect-[3/2] w-[85vw] max-w-[500px] shrink-0"
+            className="z-0 aspect-[3/2] w-[85vw] max-w-[500px] shrink-0 snap-start"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={satellite.image} alt="" className="h-full w-full object-cover" />

@@ -98,7 +98,14 @@ export default function SnapScrollContainer({ children }: { children: ReactNode 
               ? gsap.utils.clamp(0, 1, ownTrigger.end / maxScroll)
               : start;
             pinnedRanges.push([start, end]);
-          } else if (section.hasAttribute("data-snap-through")) {
+          } else if (
+            section.hasAttribute("data-snap-through") ||
+            // Any unpinned section taller than the screen gets the same
+            // treatment automatically: snapping back to its top mid-read
+            // would make its lower half unreachable (e.g. Why Rush and
+            // Pillars stack into tall columns on tablets).
+            positionedEl.offsetHeight > window.innerHeight * 1.05
+          ) {
             // Opt-in for a tall, non-pinned section (e.g. Network's 42-logo
             // grid): its own start is still a valid point to settle on
             // arriving from above, but its body shouldn't pull the scroll

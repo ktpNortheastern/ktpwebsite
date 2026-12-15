@@ -5,7 +5,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RushEventCard, { type RushEvent } from "@/components/rush/RushEventCard";
 import { scramble } from "@/components/motion/ScrambleText";
-import { isMobileViewport } from "@/lib/isMobileViewport";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -21,7 +20,7 @@ const LINE_NAVY = "#0a1d37"; // navy — same as the card titles/text.
 // mirrors WhyRush's own per-card step distance (400px + a 300px base),
 // scaled to Rush's own event count instead of hardcoding 5. The
 // crossfading card box's actual height lives only in the JSX below
-// (md:h-[420px]) and is measured live off the DOM in setupDesktop()
+// (lg:h-[420px]) and is measured live off the DOM in setupDesktop()
 // rather than duplicated as a second number here.
 const STEP_PX = 350;
 const BASE_PX = 300;
@@ -164,7 +163,7 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
       };
     }
 
-    // At `md`+, cards overlap in one fixed-height box (md:h-[420px] in
+    // At `lg`+, cards overlap in one fixed-height box (lg:h-[420px] in
     // the JSX below) and crossfade — the section itself pins (not just
     // this component),
     // so the header column beside it holds still for free too. Since
@@ -267,7 +266,10 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
     }
 
     function sync() {
-      const nextMode = isMobileViewport() ? "mobile" : "desktop";
+      // Desktop (pinned, stacked cards) starts at lg: at 768-1023 the
+      // header column left the schedule too little room and the cards
+      // rendered off the right edge, so tablets use the phone layout.
+      const nextMode = window.matchMedia("(max-width: 1023px)").matches ? "mobile" : "desktop";
       if (nextMode === mode) return;
       cleanup?.();
       cleanup = undefined;
@@ -309,13 +311,13 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
       </svg>
 
       {/* mr-16 reserves the margin LINE_INSET draws the line and dots
-          into. md:h-[420px] only matters at `md`+, where every row below
+          into. lg:h-[420px] only matters at `lg`+, where every row below
           is absolutely stacked inside it — below
           that it's just a plain flex column and rows keep their normal
           document height. */}
       <div
         ref={cardBoxRef}
-        className="relative z-10 mr-16 flex flex-col gap-6 md:h-[420px] md:overflow-hidden"
+        className="relative z-10 mr-16 flex flex-col gap-6 lg:h-[420px] lg:overflow-hidden"
       >
         {events.map((event, i) => (
           <div
@@ -323,7 +325,7 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
             ref={(el) => {
               rowRefs.current[i] = el;
             }}
-            className="static md:absolute md:inset-0"
+            className="static lg:absolute lg:inset-0"
           >
             <RushEventCard
               event={event}

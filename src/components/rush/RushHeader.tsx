@@ -19,7 +19,7 @@ export default function RushHeader({ applicationsDue, applyUrl }: RushHeaderProp
           (RushTimeline) — together they size the column to whatever
           width this line needs and never let it shrink below that, so
           this never wraps onto a second line. */}
-      <p className="font-sans text-2xl font-bold whitespace-nowrap text-black md:text-[30px]">
+      <p className="font-sans text-[min(1.5rem,5.2vw)] font-bold whitespace-nowrap text-black md:text-[30px]">
         (&nbsp;&nbsp;&nbsp;&nbsp;FALL 2026 RUSH SCHEDULE&nbsp;&nbsp;&nbsp;&nbsp;)
       </p>
       <p className="font-sans text-base font-medium text-black">{applicationsDue}</p>
