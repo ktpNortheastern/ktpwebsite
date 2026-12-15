@@ -1,6 +1,6 @@
 ---
 name: Jerome Rodrigo
-photo: /images/uploads/jerome-rodrigo.png
+photo: /images/uploads/jerome-rodrigo.jpg
 major: DS + Math
 classYear: "28"
 class: executive-board
