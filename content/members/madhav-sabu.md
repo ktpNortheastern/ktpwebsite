@@ -1,6 +1,6 @@
 ---
 name: Madhav Sabu
-photo: /images/uploads/madhav-sabu.jpg
+photo: /images/uploads/epsilon/madhav-sabu.jpg
 major: ""
 classYear: ""
 class: epsilon

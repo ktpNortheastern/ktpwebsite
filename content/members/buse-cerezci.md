@@ -1,6 +1,6 @@
 ---
 name: Buse Cerezci
-photo: /images/uploads/buse-cerezci.jpg
+photo: /images/uploads/epsilon/buse-cerezci.jpg
 major: ""
 classYear: ""
 class: epsilon

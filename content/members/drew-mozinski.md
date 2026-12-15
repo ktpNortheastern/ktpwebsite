@@ -1,6 +1,6 @@
 ---
 name: Drew Mozinski
-photo: /images/uploads/drew-mozinski.jpg
+photo: /images/uploads/epsilon/drew-mozinski.jpg
 major: ""
 classYear: ""
 class: epsilon

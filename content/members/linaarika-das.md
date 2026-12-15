@@ -1,6 +1,6 @@
 ---
 name: Linaarika Das
-photo: /images/uploads/linaarika-das.jpg
+photo: /images/uploads/epsilon/linaarika-das.jpg
 major: ""
 classYear: ""
 class: epsilon

@@ -1,6 +1,6 @@
 ---
 name: Poorvi Tikoo
-photo: /images/uploads/poorvi-tikoo.jpg
+photo: /images/uploads/epsilon/poorvi-tikoo.jpg
 major: ""
 classYear: ""
 class: epsilon

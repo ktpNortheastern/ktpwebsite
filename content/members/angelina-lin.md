@@ -1,6 +1,6 @@
 ---
 name: Angelina Lin
-photo: /images/uploads/angelina-lin.jpg
+photo: /images/uploads/epsilon/angelina-lin.jpg
 major: ""
 classYear: ""
 class: epsilon

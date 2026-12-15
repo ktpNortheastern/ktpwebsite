@@ -1,6 +1,6 @@
 ---
 name: Kevin Matula
-photo: /images/uploads/kevin-matula.jpg
+photo: /images/uploads/epsilon/kevin-matula.jpg
 major: ""
 classYear: ""
 class: epsilon
