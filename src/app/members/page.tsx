@@ -40,6 +40,13 @@ export default function MembersPage() {
 
   for (const member of members) {
     (membersByClass[member.class] ??= []).push(member);
+
+    // E-board members also appear in their pledge class, so a class shows
+    // everyone who pledged with it. The copy drops `pledgeClass` because the
+    // section heading already names the class, so the Greek letter would repeat it.
+    if (member.class === MANUAL_ORDER_SLUG && member.pledgeClass) {
+      (membersByClass[member.pledgeClass] ??= []).push({ ...member, pledgeClass: undefined });
+    }
   }
 
   for (const [slug, bucket] of Object.entries(membersByClass)) {
