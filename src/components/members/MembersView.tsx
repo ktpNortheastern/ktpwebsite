@@ -22,10 +22,6 @@ export type MemberEntry = {
   class: string;
   status: string;
   role?: string;
-  // Distinct from `role` (the CURRENT centered title on the card) — this
-  // honors a past E-Board position, e.g. "VP Membership 2025", shown as a
-  // corner badge instead.
-  pastRole?: string;
   // Executive Board only — their original pledge class (e.g. "beta"),
   // since e-board members are grouped under Executive Board rather than
   // their pledge class. Shown as a small Greek-letter badge.

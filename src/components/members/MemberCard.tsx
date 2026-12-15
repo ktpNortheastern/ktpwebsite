@@ -11,7 +11,6 @@ type MemberCardProps = {
   major: string;
   classYear: string;
   role?: string;
-  pastRole?: string;
   pledgeClass?: string;
   linkedin?: string;
   email?: string;
@@ -44,7 +43,6 @@ export default function MemberCard({
   major,
   classYear,
   role,
-  pastRole,
   pledgeClass,
   linkedin,
   email,
@@ -73,18 +71,6 @@ export default function MemberCard({
         if (isCoarsePointer()) setRevealed((r) => !r);
       }}
     >
-      {/* Absolutely positioned children align to the figure's padding box
-          (the inner edge of its border), not inset by the figure's own p-3 —
-          so top-0/right-0 here sits flush against the card's corner with no
-          gap, same as the flush border-r/border-b cards share in the grid.
-          Only used when there's no current `role` competing for that same
-          top strip — see the photo-anchored version below for that case. */}
-      {pastRole && !role && (
-        <span className="absolute top-0 right-0 z-10 bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
-          {pastRole}
-        </span>
-      )}
-
       {role && (
         <p className="shrink-0 truncate text-center font-sans text-base font-medium uppercase text-black">
           {role}
@@ -92,15 +78,6 @@ export default function MemberCard({
       )}
 
       <div className="relative min-h-0 flex-1 overflow-hidden">
-        {/* A current `role` already occupies the card's own top-right
-            corner, so the past-role badge anchors to the photo's corner
-            instead here — otherwise the two overlap (e.g. a current VP
-            title plus a past VP title badge). */}
-        {pastRole && role && (
-          <span className="absolute top-0 right-0 z-10 bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
-            {pastRole}
-          </span>
-        )}
         {showPhoto ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
