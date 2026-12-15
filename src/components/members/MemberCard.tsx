@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import RoleTitle from "@/components/members/RoleTitle";
 import PlaceholderImage from "@/components/ui/PlaceholderImage";
 import { isCoarsePointer } from "@/lib/isTouchDevice";
 
@@ -78,11 +79,7 @@ export default function MemberCard({
         if (isCoarsePointer()) setRevealed((r) => !r);
       }}
     >
-      {role && (
-        <p className="line-clamp-2 shrink-0 text-center font-sans text-sm leading-tight font-medium uppercase text-black sm:truncate sm:text-base">
-          {role}
-        </p>
-      )}
+      {role && <RoleTitle>{role}</RoleTitle>}
 
       <div className="relative min-h-0 flex-1 overflow-hidden">
         {showPhoto ? (
