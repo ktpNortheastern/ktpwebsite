@@ -68,4 +68,4 @@ PRs use `.github/pull_request_template.md` and issues use `.github/ISSUE_TEMPLAT
 
 ## Definition of done
 
-Checked in the browser, types check, lint clean, build passes.
+Checked in the browser, types check, lint clean, build passes. CI (`.github/workflows/ci.yml`) runs lint, types and build on every PR. Checking it in the browser is still on you.
