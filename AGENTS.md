@@ -41,30 +41,31 @@ This Next.js version may differ from what you know. Read the guides in `node_mod
 
 ## The human owns decisions
 
-Every PR lists its decisions in the technical details: what was chosen, the alternative, and what the human should check.
+Every PR lists its decisions under Notes for the reviewer: what was chosen, the alternative, and what to check.
 
-The human reviews decisions, design changes, the CMS config and dependencies. Everything else they can skim.
+The reviewer looks closely at decisions, design changes, the CMS config and dependencies. Everything else they can skim.
 
 ## Guardrails
 
 - Ask before adding a dependency or changing anything outside this repo.
 - No secrets in the repo. Never swallow errors.
 - Never force push, rewrite history or push to main without asking first.
-- No AI attribution: no Co-Authored-By trailer on commits, no "Generated with" line in PRs.
+- No Co-Authored-By trailers on commits and no "Generated with" footer in PRs. AI use goes in the PR's AI usage section instead.
 - Commits use Conventional Commits with a scope, like `feat(members): add the hand art`. The body is one or two sentences on why.
 
 ## Issues and PRs
 
-PRs use `.github/pull_request_template.md` and issues use `.github/ISSUE_TEMPLATE/`. Both have the same shape:
+PRs use `.github/pull_request_template.md` and issues use `.github/ISSUE_TEMPLATE/issue.md`.
 
-- **Signed header.** The first line says who wrote it and who it's for, like **Claude → Jerome**.
-- **A top section for humans, readable in 30 seconds.** Summary (1 or 2 plain sentences, no file paths or jargon), What changed or What's needed (3 to 5 bullets about what users see), How to check (one line), and Screenshots.
-- **Screenshots.** Any PR or issue about the UI has a before and after screenshot. Upload the image to GitHub, don't commit it to the repo.
-- **Technical details collapsed.** Files, root cause, approach, alternatives, decisions and follow-ups go inside `<details><summary>Technical details</summary>`.
+- **Written for the person who opens it.** Draft the description, but the human who opens the PR or issue edits it into their own words and can explain every line.
+- **No conversation history.** Write for a reader who never saw your chat. Don't mention earlier attempts, prompts or "as discussed".
+- **Short.** The summary is 1 or 2 plain sentences about what users notice, no file paths. If it needs more, split the PR.
+- **Screenshots.** Any visible change gets a before and after at phone and desktop width. Upload images to GitHub (`gh pr create --attach ./after.png`), don't commit them.
+- **Don't list routine checks.** CI runs lint, types and build, so don't repeat that they passed. Do mention anything you checked by hand that CI can't, like how it looks on a phone.
+- **Disclose AI use** in the AI usage section: the tool and how much it did.
 - **Titles describe what users see**, after the Conventional Commits prefix, like `fix(members): show every class on phones`, not `fix(members): refactor ClassSection`.
-- **Too big to summarize?** If the summary needs more than 2 sentences, split the issue or PR.
 - **Labels:** `bug`, `mobile`, `design`, `a11y`, `content`, `perf`.
 
 ## Definition of done
 
-Checked in the browser, types check, lint clean, build passes.
+Checked in the browser, types check, lint clean, build passes. CI (`.github/workflows/ci.yml`) runs lint, types and build on every PR. Checking it in the browser is still on you.

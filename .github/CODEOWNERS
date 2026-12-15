@@ -1,0 +1,16 @@
+# Files the webmasters review closely (see "The human owns decisions" in
+# AGENTS.md). GitHub asks the owners below for a review on any PR that touches
+# them; one approval from either is enough. When a webmaster changes, update
+# the usernames here.
+
+# CMS fields: a wrong change here breaks the editor for every brother.
+/public/admin/config.yml  @Jrodrigo06 @mihichalasani
+
+# Dependencies.
+/package.json             @Jrodrigo06 @mihichalasani
+/bun.lock                 @Jrodrigo06 @mihichalasani
+
+# How agents and contributors work, and what CI enforces.
+/AGENTS.md                @Jrodrigo06 @mihichalasani
+/CLAUDE.md                @Jrodrigo06 @mihichalasani
+/.github/                 @Jrodrigo06 @mihichalasani
