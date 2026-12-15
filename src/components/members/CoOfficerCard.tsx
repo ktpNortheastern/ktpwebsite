@@ -29,9 +29,12 @@ export default function CoOfficerCard({ index, role, photo, people }: CoOfficerC
 
   return (
     <figure className="relative flex aspect-[232/303] flex-col gap-3 border-r border-b border-black/20 p-3 transition-colors duration-200 hover:border-black">
+      {/* "Co-" marks the shared role, e.g. Co-President, Co-VP Technical
+          Development. The CMS keeps the plain role on each officer, since
+          matching roles is what groups them onto this card. */}
       {role && (
         <p className="line-clamp-2 shrink-0 text-center font-sans text-sm leading-tight font-medium uppercase text-black sm:truncate sm:text-base">
-          {role}
+          Co-{role.trim()}
         </p>
       )}
 
