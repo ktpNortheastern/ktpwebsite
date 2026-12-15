@@ -8,7 +8,7 @@ status: Active
 role: VP Marketing
 pastRole: AVP Marketing
 linkedin: https://www.linkedin.com/in/phoebe-tan-3860572b6/
-email: delta-01@ktp-northeastern.org
+email: ""
 order: 100
 pledgeClass: delta
 ---

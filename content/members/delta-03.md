@@ -7,6 +7,6 @@ class: delta
 status: Active
 pastRole: ""
 linkedin: https://www.linkedin.com/in/sienna-hargreaves-806709348/
-email: delta-03@ktp-northeastern.org
+email: ""
 order: 30
 ---

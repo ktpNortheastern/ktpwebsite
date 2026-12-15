@@ -6,5 +6,5 @@ classYear: "27"
 class: beta
 status: Active
 linkedin: https://www.linkedin.com/in/peter-savinelli/
-email: eboard-06@ktp-northeastern.org
+email: ""
 ---

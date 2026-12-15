@@ -6,5 +6,5 @@ classYear: "28"
 class: beta
 status: Active
 linkedin: https://www.linkedin.com/in/eleanor-meltzer/
-email: eboard-02@ktp-northeastern.org
+email: ""
 ---

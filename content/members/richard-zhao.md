@@ -8,5 +8,5 @@ status: Active
 role: ""
 pastRole: VP Prof Dev
 linkedin: https://www.linkedin.com/in/richardzhaoo/
-email: add@gmail.com
+email: ""
 ---
