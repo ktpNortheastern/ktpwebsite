@@ -5,8 +5,12 @@ import type { SVGProps } from "react";
   (76×44 cells, Atkinson-dithered, background removed, rotated −42°).
 
   Rendered as SVG <text> so it scales crisply with its container and never
-  shifts layout: each row is pinned to an exact width with textLength, so
-  whatever monospace/Braille fallback font the browser picks, the grid holds.
+  shifts layout. Only the visible runs of each row are drawn, each pinned to
+  its exact columns with x and textLength, so whatever monospace/Braille
+  fallback font the browser picks, the grid holds. The blank cells (U+2800)
+  are skipped instead of drawn: some fonts, like Segoe UI Symbol on Windows,
+  render that "empty" character as faint hollow dots, which turned the
+  background into a dotted square.
   Colour comes from currentColor — set it with a text-* class.
 */
 
@@ -63,6 +67,12 @@ const CELL_H = 12;
 const WIDTH = COLS * CELL_W;
 const HEIGHT = ROWS.length * CELL_H;
 
+// Each row split into its visible runs, with the column each one starts at.
+// Every Braille character is one UTF-16 unit, so a string index is a column.
+const RUNS = ROWS.map((row) =>
+  Array.from(row.matchAll(/[^\u2800]+/g), (m) => ({ col: m.index, text: m[0] })),
+);
+
 type Props = Omit<SVGProps<SVGSVGElement>, "viewBox" | "children"> & {
   /** Accessible label. Pass an empty string to mark the art decorative. */
   label?: string;
@@ -88,17 +98,19 @@ export default function CreationHandAscii({
         fontSize={CELL_H}
         aria-hidden
       >
-        {ROWS.map((row, i) => (
-          <tspan
-            key={i}
-            x={0}
-            y={(i + 1) * CELL_H}
-            textLength={WIDTH}
-            lengthAdjust="spacingAndGlyphs"
-          >
-            {row}
-          </tspan>
-        ))}
+        {RUNS.flatMap((runs, i) =>
+          runs.map(({ col, text }) => (
+            <tspan
+              key={`${i}-${col}`}
+              x={col * CELL_W}
+              y={(i + 1) * CELL_H}
+              textLength={text.length * CELL_W}
+              lengthAdjust="spacingAndGlyphs"
+            >
+              {text}
+            </tspan>
+          )),
+        )}
       </text>
     </svg>
   );
