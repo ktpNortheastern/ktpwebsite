@@ -10,4 +10,5 @@ linkedin: https://www.linkedin.com/in/rettig-andrew/
 email: ""
 order: 40
 pledgeClass: beta
+coPhoto: /images/uploads/eboard-vp-new-member-education.jpg
 ---

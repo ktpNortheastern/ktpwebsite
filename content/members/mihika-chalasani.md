@@ -10,4 +10,5 @@ pastRole: ""
 pledgeClass: gamma
 linkedin: https://www.linkedin.com/in/mihikachalasani/
 order: 60
+coPhoto: /images/uploads/eboard-vp-technical-development.jpg
 ---

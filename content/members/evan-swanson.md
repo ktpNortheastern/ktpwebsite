@@ -9,4 +9,5 @@ linkedin: https://www.linkedin.com/in/evan-p-swanson/
 pledgeClass: delta
 role: President
 order: 10
+coPhoto: /images/uploads/eboard-presidents.jpg
 ---
