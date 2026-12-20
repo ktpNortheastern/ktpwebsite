@@ -63,8 +63,6 @@ export default function MemberCard({
     if (img && img.complete && img.naturalWidth === 0) setPhotoFailed(true);
   }, []);
   const hasLinks = Boolean(linkedin || email);
-  // Nothing to reveal on tap, so phones skip the "+" hint.
-  const hasDetails = Boolean(major || classYear || hasLinks);
   const showPhoto = Boolean(photo) && !photoFailed;
 
   return (
@@ -110,14 +108,12 @@ export default function MemberCard({
           </figcaption>
           {/* Phones only: hints that the card opens on tap, and turns into
               an × once it has. */}
-          {hasDetails && (
-            <span
-              aria-hidden
-              className={`shrink-0 font-mono text-lg leading-none text-white/80 transition-transform duration-200 sm:hidden ${revealed ? "rotate-45" : ""}`}
-            >
-              +
-            </span>
-          )}
+          <span
+            aria-hidden
+            className={`shrink-0 font-mono text-lg leading-none text-white/80 transition-transform duration-200 sm:hidden ${revealed ? "rotate-45" : ""}`}
+          >
+            +
+          </span>
         </div>
         {/* Phones show just the photo and name, so two cards fit across
             without the tags covering most of each face. A tap reveals the
@@ -127,19 +123,12 @@ export default function MemberCard({
             revealed ? "mt-2 max-h-32 opacity-100" : "mt-0 max-h-0 opacity-0"
           }`}
         >
-          {/* A new member can be listed before their details are in the CMS,
-              so an empty major or year leaves its tag out instead of
-              showing an empty black box or a bare "Class of". */}
-          {major && (
-            <span className="bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
-              {major}
-            </span>
-          )}
-          {classYear && (
-            <span className="bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
-              Class of {classYear}
-            </span>
-          )}
+          <span className="bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
+            {major}
+          </span>
+          <span className="bg-black px-2 py-1 font-mono text-[10px] uppercase text-white">
+            Class of {classYear}
+          </span>
         </div>
 
         {/* Always mounted (once hasLinks) so the height transition below
