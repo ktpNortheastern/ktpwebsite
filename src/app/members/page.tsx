@@ -40,6 +40,18 @@ export default function MembersPage() {
 
   for (const member of members) {
     (membersByClass[member.class] ??= []).push(member);
+
+    // E-board members also appear in their pledge class, so a class shows
+    // everyone who pledged with it. There they look like any other member:
+    // the copy drops `role` (the e-board title belongs to the Executive Board
+    // section) and `pledgeClass` (the section heading already names the class).
+    if (member.class === MANUAL_ORDER_SLUG && member.pledgeClass) {
+      (membersByClass[member.pledgeClass] ??= []).push({
+        ...member,
+        role: undefined,
+        pledgeClass: undefined,
+      });
+    }
   }
 
   for (const [slug, bucket] of Object.entries(membersByClass)) {

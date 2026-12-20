@@ -9,5 +9,5 @@ role: VP Technical Development
 pastRole: ""
 pledgeClass: gamma
 linkedin: https://www.linkedin.com/in/mihikachalasani/
-order: 100
+order: 60
 ---
