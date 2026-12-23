@@ -211,6 +211,9 @@ export default function HeroPhotoGrid({
     // effect) and the recruit fades in, independently of every other tile,
     // which is what keeps this from ever reading as a reset.
     function rotateOne() {
+      // Browsers pause animations in background tabs, so fades never finish
+      // and retired tiles would pile up. Skip swaps until the tab is visible.
+      if (document.hidden) return;
       const geom = geomRef.current;
       if (!geom || geom.safeList.length === 0) return;
 
