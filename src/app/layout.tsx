@@ -50,7 +50,9 @@ export default function RootLayout({
       lang="en"
       className={`${satoshi.variable} ${anonymousPro.variable} ${ebGaramond.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col cursor-none">
+      {/* Extensions like Grammarly add attributes to <body> before React loads.
+          This only ignores mismatches on the body tag itself, not its children. */}
+      <body className="min-h-full flex flex-col cursor-none" suppressHydrationWarning>
         <CustomCursorProvider>
           <PageTransition />
           <NavBar />
