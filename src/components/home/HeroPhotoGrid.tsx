@@ -219,7 +219,9 @@ export default function HeroPhotoGrid({
         if (!active.length) return prev;
 
         const victim = active[Math.floor(Math.random() * active.length)];
-        const used = new Set(active.map((t) => `${t.col},${t.row}`));
+        // Count leaving tiles too: a recruit placed on a cell that is still
+        // fading out would overlap it and share its key.
+        const used = new Set(prev.map((t) => `${t.col},${t.row}`));
         const candidates = geom.safeList.filter(([c, r]) => !used.has(`${c},${r}`));
         if (!candidates.length) return prev;
 
