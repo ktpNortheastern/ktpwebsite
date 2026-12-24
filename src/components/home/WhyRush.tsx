@@ -8,25 +8,16 @@ import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const REASONS = [
-  {
-    title: "A Community That Shows Up",
-    body: "Kappa Theta Pi brothers strive to foster academic growth and excellence for each other. We provide a supportive network filled with some of the brightest tech minds at the university that members can always rely on for help in classes and extracurricular activities.",
-    image: "/images/uploads/gallery-55.jpg", // Evan is afraid of women
-  },
-  {
-    title: "A Network That Lasts",
-    body: "Our alumni are spread out across the world and work on cutting-edge technologies at companies ranging from Microsoft, Amazon, and Google to startups, consulting firms, and financial technology firms.",
-    image: "/images/uploads/gallery-01.jpg", // First ever merch designs
-  },
-  {
-    title: "Real Professional Growth",
-    body: "Through events like interview training, resume building, one-on-one mentorship, and private company recruiting, KTP prepares members for success in any technology-related career.",
-    image: "/images/uploads/gallery-74.jpg", // Paddle Reveal!
-  },
-];
+// One card per reason, edited in the CMS (content/why-rush).
+export type WhyRushReason = {
+  title: string;
+  body: string;
+  image: string;
+  // CSS object-position for the 4:3 crop, like "50% 15%". Blank means center.
+  imagePosition?: string;
+};
 
-export default function WhyRush() {
+export default function WhyRush({ reasons }: { reasons: WhyRushReason[] }) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<HTMLDivElement[]>([]);
 
@@ -204,7 +195,7 @@ export default function WhyRush() {
       ref={sectionRef}
       id="why-rush"
       data-snap-section
-      className="flex min-h-screen flex-col items-start gap-10 bg-navy px-6 py-16 md:px-16 lg:h-screen lg:flex-row lg:items-center lg:gap-16 lg:pr-[100px] lg:pl-[160px] lg:py-0"
+      className="flex min-h-screen flex-col items-start gap-10 bg-navy px-6 py-16 md:px-16 lg:h-screen lg:flex-row lg:items-center lg:gap-16 lg:px-16 lg:py-0 xl:pr-[100px] xl:pl-[160px]"
     >
       <div className="flex w-full shrink-0 flex-col gap-8 lg:w-[275px]">
         <h2 className="font-mono text-6xl font-bold leading-none text-white">
@@ -216,24 +207,34 @@ export default function WhyRush() {
       </div>
 
       <div className="relative flex w-full flex-col gap-10 lg:h-[400px] lg:max-w-[770px] lg:flex-1 lg:gap-0 lg:mx-auto lg:overflow-hidden">
-        {REASONS.map((reason, i) => (
+        {reasons.map((reason, i) => (
           <div
             key={reason.title}
             ref={(el) => {
               if (el) cardRefs.current[i] = el;
             }}
-            className="static flex flex-col gap-4 overflow-hidden border border-white/10 bg-[#162841] p-6 lg:absolute lg:inset-0"
+            className="static flex flex-col gap-4 overflow-hidden border border-white/10 bg-[#162841] p-6 lg:absolute lg:inset-0 lg:flex-row lg:items-center lg:gap-8"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={reason.image} alt="" className="h-[140px] w-full shrink-0 object-cover" />
-            <div className="flex items-center gap-4">
-              <span className="font-mono text-sm text-white/50">
-                ({String(i + 1).padStart(2, "0")})
-              </span>
-              <h3 className="font-sans text-2xl text-white">{reason.title}</h3>
+            {/* Always 4:3: only the frame's size changes with the screen. */}
+            <div className="aspect-[4/3] w-full shrink-0 overflow-hidden lg:w-[42%] xl:w-[46%]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={reason.image}
+                alt=""
+                className="h-full w-full object-cover"
+                style={{ objectPosition: reason.imagePosition || undefined }}
+              />
             </div>
-            <div className="border-t border-white/20" />
-            <p className="font-mono text-sm leading-relaxed text-white/60">{reason.body}</p>
+            <div className="flex flex-col gap-4 lg:flex-1">
+              <div className="flex items-center gap-4">
+                <span className="font-mono text-sm text-white/50">
+                  ({String(i + 1).padStart(2, "0")})
+                </span>
+                <h3 className="font-sans text-2xl text-white">{reason.title}</h3>
+              </div>
+              <div className="border-t border-white/20" />
+              <p className="font-mono text-sm leading-relaxed text-white/60">{reason.body}</p>
+            </div>
           </div>
         ))}
       </div>
