@@ -21,12 +21,20 @@ const HERO_IMAGE = "/images/uploads/img-03.jpg";
 // flip unevenly, x/y jitter independently) so the two sides read as loosely
 // scattered rather than two uniform straight lines. Add/remove entries to
 // change how many satellites render; nothing else needs updating.
-const SATELLITE_CONFIG: { tilt: number; xVw: number; yVh: number; image: string }[] = [
+// `portrait` gives a slide a 3:4 frame at the same height as the rest, for a
+// photo the 3:2 crop would cut faces out of.
+const SATELLITE_CONFIG: {
+  tilt: number;
+  xVw: number;
+  yVh: number;
+  image: string;
+  portrait?: boolean;
+}[] = [
   { tilt: -14, xVw: -37, yVh: -29, image: "/images/uploads/gallery-88.jpg" }, // KTP x Generate
   { tilt: 9, xVw: -41, yVh: 1, image: "/images/uploads/gallery-04.jpg" }, // Rush Event!
   { tilt: -5, xVw: -27, yVh: 33, image: "/images/uploads/gallery-07.jpg" }, // Merch Dropp
   { tilt: 13, xVw: 40, yVh: -21, image: "/images/uploads/gallery-11.jpg" }, // Beta Girls!
-  { tilt: -10, xVw: 31, yVh: 9, image: "/images/uploads/gallery-30.jpg" }, // Zach and Maddy and Ife
+  { tilt: -10, xVw: 31, yVh: 9, image: "/images/uploads/gallery-30.jpg", portrait: true }, // Zach and Maddy and Ife
   { tilt: 6, xVw: 36, yVh: 35, image: "/images/uploads/gallery-77.jpg" }, // Our Letters!
 ];
 
@@ -117,6 +125,9 @@ export default function History() {
     function applyRestState() {
       const { width, height } = computeReelSize();
       gsap.set(allBoxes, { width, height, clearProps: "transform" });
+      satellites.forEach((el, i) => {
+        if (SATELLITE_CONFIG[i].portrait) gsap.set(el, { width: height * (3 / 4) });
+      });
 
       // Still needed for the scroll-driven pan phase below (it reads this
       // same offset as its starting `x`) — but the rest-state positions
@@ -320,7 +331,9 @@ export default function History() {
             ref={(el) => {
               if (el) satelliteRefs.current[i] = el;
             }}
-            className="z-0 aspect-[3/2] w-[85vw] max-w-[500px] shrink-0 snap-start"
+            className={`z-0 max-w-[500px] shrink-0 snap-start ${
+              satellite.portrait ? "aspect-[3/4] w-[calc(85vw/2)]" : "aspect-[3/2] w-[85vw]"
+            }`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={satellite.image} alt="" className="h-full w-full object-cover" />
