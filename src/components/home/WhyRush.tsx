@@ -13,7 +13,7 @@ export type WhyRushReason = {
   title: string;
   body: string;
   image: string;
-  // CSS object-position for the photo crop, like "50% 15%". Blank means center.
+  // CSS object-position for the 4:3 crop, like "50% 15%". Blank means center.
   imagePosition?: string;
 };
 
@@ -195,7 +195,7 @@ export default function WhyRush({ reasons }: { reasons: WhyRushReason[] }) {
       ref={sectionRef}
       id="why-rush"
       data-snap-section
-      className="flex min-h-screen flex-col items-start gap-10 bg-navy px-6 py-16 md:px-16 lg:h-screen lg:flex-row lg:items-center lg:gap-16 lg:pr-[100px] lg:pl-[160px] lg:py-0"
+      className="flex min-h-screen flex-col items-start gap-10 bg-navy px-6 py-16 md:px-16 lg:h-screen lg:flex-row lg:items-center lg:gap-16 lg:px-16 lg:py-0 xl:pr-[100px] xl:pl-[160px]"
     >
       <div className="flex w-full shrink-0 flex-col gap-8 lg:w-[275px]">
         <h2 className="font-mono text-6xl font-bold leading-none text-white">
@@ -213,23 +213,28 @@ export default function WhyRush({ reasons }: { reasons: WhyRushReason[] }) {
             ref={(el) => {
               if (el) cardRefs.current[i] = el;
             }}
-            className="static flex flex-col gap-4 overflow-hidden border border-white/10 bg-[#162841] p-6 lg:absolute lg:inset-0"
+            className="static flex flex-col gap-4 overflow-hidden border border-white/10 bg-[#162841] p-6 lg:absolute lg:inset-0 lg:flex-row lg:items-center lg:gap-8"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={reason.image}
-              alt=""
-              className="h-[140px] w-full shrink-0 object-cover"
-              style={{ objectPosition: reason.imagePosition || undefined }}
-            />
-            <div className="flex items-center gap-4">
-              <span className="font-mono text-sm text-white/50">
-                ({String(i + 1).padStart(2, "0")})
-              </span>
-              <h3 className="font-sans text-2xl text-white">{reason.title}</h3>
+            {/* Always 4:3: only the frame's size changes with the screen. */}
+            <div className="aspect-[4/3] w-full shrink-0 overflow-hidden lg:w-[42%] xl:w-[46%]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={reason.image}
+                alt=""
+                className="h-full w-full object-cover"
+                style={{ objectPosition: reason.imagePosition || undefined }}
+              />
             </div>
-            <div className="border-t border-white/20" />
-            <p className="font-mono text-sm leading-relaxed text-white/60">{reason.body}</p>
+            <div className="flex flex-col gap-4 lg:flex-1">
+              <div className="flex items-center gap-4">
+                <span className="font-mono text-sm text-white/50">
+                  ({String(i + 1).padStart(2, "0")})
+                </span>
+                <h3 className="font-sans text-2xl text-white">{reason.title}</h3>
+              </div>
+              <div className="border-t border-white/20" />
+              <p className="font-mono text-sm leading-relaxed text-white/60">{reason.body}</p>
+            </div>
           </div>
         ))}
       </div>
