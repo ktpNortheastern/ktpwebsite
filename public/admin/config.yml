@@ -205,6 +205,27 @@ collections:
           hint: "Size multiplier, default 1. Bump above 1 for logos that read small because the source file has a lot of built-in whitespace around the mark (e.g. 1.3, 1.5).",
         }
 
+  # The three reasons on the home page's Why Rush cards. Fixed at three so the
+  # scroll stack keeps its pacing, so entries can be edited but not added.
+  - name: "why_rush"
+    label: "Why Rush"
+    folder: "content/why-rush"
+    create: false
+    delete: false
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Body", name: "body", widget: "text" }
+      - { label: "Photo", name: "image", widget: "image" }
+      - {
+          label: "Photo crop",
+          name: "imagePosition",
+          widget: "string",
+          required: false,
+          hint: "Which part of the photo stays in the 4:3 frame, as 'left% top%'. Leave blank for the center. '50% 15%' keeps the top of a tall photo, so faces aren't cut off.",
+        }
+      - { label: "Order", name: "order", widget: "number" }
+
   - name: "gallery"
     label: "Gallery"
     folder: "content/gallery"

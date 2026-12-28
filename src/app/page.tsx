@@ -3,11 +3,13 @@ import PresidentialWelcome from "@/components/home/PresidentialWelcome";
 import Statement from "@/components/home/Statement";
 import History from "@/components/home/History";
 import Pillars from "@/components/home/Pillars";
-import WhyRush from "@/components/home/WhyRush";
+import WhyRush, { type WhyRushReason } from "@/components/home/WhyRush";
 import Network from "@/components/home/Network";
 import FaqPreview from "@/components/home/FaqPreview";
+import { getCollection } from "@/lib/content";
 
 export default function Home() {
+  const reasons = getCollection<WhyRushReason>("why-rush");
   return (
     <>
       <Hero />
@@ -15,7 +17,7 @@ export default function Home() {
       <Statement />
       <History />
       <Pillars />
-      <WhyRush />
+      <WhyRush reasons={reasons} />
       <Network />
       <FaqPreview />
     </>
