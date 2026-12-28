@@ -1,10 +1,31 @@
 # Rush interest form
 
-Use a blank, restricted copy for testing. Only rush chairs should have access to the production spreadsheet and its bound script. Check inherited folder permissions too. Never copy applicant data into a test, screenshot or issue.
+## Test without a Google account
 
-1. In the copy, add a Website tab with four headers in row 1, in this order, Submission ID, Timestamp, Name, Email. Keep this tab separate from Google Form responses. Confirm the fields with the chairs before launch.
-2. From the sheet, open Extensions > Apps Script and add Code.gs. In Project Settings, set script properties SHEET_ID to the copy's spreadsheet ID and RUSH_SCRIPT_SECRET to a random secret unique to the test. Web apps need an explicit sheet ID.
-3. Have the owner deploy a web app that runs as the owner and accepts server requests without a Google login. The script checks the shared secret before using the sheet. Do not share the sheet publicly.
-4. Set RUSH_SCRIPT_URL to the deployed /exec URL and RUSH_SCRIPT_SECRET to the matching value in the local environment. Keep both server-only. Restart the app.
-5. Submit a synthetic name and an example.com email from /rush. Check the sheet for exactly one matching row. Repeat the same request with the same submission ID and verify the row count stays unchanged. Test a timeout and check that the form keeps the answers.
-6. Before launch, confirm that the fallback Google Form accepts responses. Use separate production settings in Vercel and a chair-owned deployment. Keep production values out of previews. Disable the test deployment after verification.
+Run `node scripts/rush/placeholder.mjs` in one terminal. Start the site with `bun dev` in another terminal using these local environment values.
+
+```dotenv
+RUSH_SCRIPT_URL=http://127.0.0.1:43148/
+RUSH_SCRIPT_SECRET=local-only
+```
+
+Open /rush and submit synthetic answers. The placeholder runs Code.gs with shuffled columns in memory and prints only the row count. Stop it to discard the rows. Never use these settings in production.
+
+- Start the placeholder with `--delay` to delay the first reply after each write. The browser should retry once, confirm success and leave the row count unchanged on retry.
+- Stop the placeholder before submitting to check that the answers survive both failures and the fallback stays available.
+
+## Connect a private spreadsheet
+
+Only rush chairs should have access to the production sheet and its bound script. Check inherited folder permissions too. For testing use a separate private blank sheet, synthetic answers and a separate secret.
+
+1. Paste the following tab-separated line into A1 on a blank tab. The tab name and column order do not matter. Use each header once. Keep this tab separate from Google Form responses.
+
+```text
+Name	Email	Phone	Year	Major	Questions
+```
+
+2. With that tab selected, open Extensions > Apps Script. Paste Code.gs and save it. In Project Settings add a script property named RUSH_SCRIPT_SECRET with a new random secret.
+3. Run setup and authorize it as the sheet owner. This records the spreadsheet and tab IDs and adds Submission ID and Timestamp columns for retry handling and tracking. Keep those columns with their rows.
+4. Deploy a web app that runs as the owner and accepts requests without interactive sign-in. The script checks the shared secret before accessing the sheet. Keep the spreadsheet restricted.
+5. Set RUSH_SCRIPT_URL to the deployed /exec URL and RUSH_SCRIPT_SECRET to the matching value on the server. Keep both out of client code, GitHub and untrusted previews.
+6. Submit synthetic answers to the test deployment and check all columns. Confirm a retry with the same submission ID leaves one row. Before launch verify the fallback Google Form accepts responses. Disable the test deployment after verification.
