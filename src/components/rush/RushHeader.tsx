@@ -1,4 +1,4 @@
-import Button from "@/components/ui/Button";
+import RushForm from "./RushForm";
 
 type RushHeaderProps = {
   applicationsDue: string;
@@ -23,18 +23,7 @@ export default function RushHeader({ applicationsDue, applyUrl }: RushHeaderProp
         (&nbsp;&nbsp;&nbsp;&nbsp;FALL 2026 RUSH SCHEDULE&nbsp;&nbsp;&nbsp;&nbsp;)
       </p>
       <p className="font-sans text-base font-medium text-black">{applicationsDue}</p>
-      {/* Same flip-up hover as the nav's Rush Now button, just without its
-          arrow — arrow={false} covers that instead of a bespoke plain link. */}
-      <Button
-        href={applyUrl}
-        variant="dark"
-        arrow={false}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-2 w-fit"
-      >
-        Apply Now
-      </Button>
+      <RushForm fallback={applyUrl} />
     </div>
   );
 }
