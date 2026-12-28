@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { phonePattern, years } from "@/lib/rush";
 
 type Status = "idle" | "sending" | "retrying" | "failed" | "invalid" | "saved";
 
@@ -60,7 +61,7 @@ export default function RushForm({ fallback }: { fallback: string }) {
           <p className="font-mono text-xs tracking-widest uppercase">KΘΠ / Fall 2026</p>
           <button type="button" aria-label="Close form" className="-m-2 p-2 text-2xl leading-none" onClick={() => dialog.current?.close()}>×</button>
         </div>
-        <h2 id="rush-title" className="mt-6 text-3xl font-bold">Rush interest form</h2>
+        <h2 id="rush-title" className="mt-4 text-3xl font-bold">Rush interest form</h2>
         {status === "saved" ? (
           <p role="status" className="mt-4">Thanks! The rush chairs received your response.</p>
         ) : (
@@ -68,8 +69,8 @@ export default function RushForm({ fallback }: { fallback: string }) {
             submissionId.current = "";
             setStatus("idle");
           }}>
-            <p className="mt-2 text-sm">Share your contact information with the rush chairs. Both fields are required.</p>
-            <fieldset disabled={busy} className="mt-6 space-y-5">
+            <p className="mt-2 text-sm">Share your details with the rush chairs.</p>
+            <fieldset disabled={busy} className="mt-4 space-y-3">
               <label className="block font-medium">
                 Full name
                 <input name="name" autoComplete="name" required maxLength={100} pattern=".*\S.*"
@@ -80,13 +81,40 @@ export default function RushForm({ fallback }: { fallback: string }) {
                 <input name="email" type="email" autoComplete="email" required maxLength={254} pattern=".+@.+\..+"
                   className="mt-1 block w-full border border-navy/50 bg-white p-3 font-normal focus:outline-[#2e5b99]" />
               </label>
+              <label className="block font-medium">
+                Phone number <span className="text-sm font-normal">(optional)</span>
+                <input name="phone" type="tel" autoComplete="tel" maxLength={30}
+                  pattern={phonePattern}
+                  title="Enter 7 to 15 digits, including the country code if needed."
+                  className="mt-1 block w-full border border-navy/50 bg-white p-3 font-normal focus:outline-[#2e5b99]" />
+              </label>
+              <div className="grid grid-cols-[2fr_3fr] gap-3">
+                <label className="font-medium">
+                  Year
+                  <select name="year" required defaultValue=""
+                    className="mt-1 block w-full cursor-pointer! border border-navy/50 bg-white p-3 font-normal focus:outline-[#2e5b99]">
+                    <option value="" disabled>Select</option>
+                    {years.map((year) => <option key={year}>{year}</option>)}
+                  </select>
+                </label>
+                <label className="min-w-0 font-medium">
+                  Major
+                  <input name="major" required maxLength={120} pattern=".*\S.*"
+                    className="mt-1 block w-full border border-navy/50 bg-white p-3 font-normal focus:outline-[#2e5b99]" />
+                </label>
+              </div>
+              <label className="block font-medium">
+                Questions <span className="text-sm font-normal">(optional)</span>
+                <textarea name="questions" rows={2} maxLength={500}
+                  className="mt-1 block w-full cursor-text! border border-navy/50 bg-white p-3 font-normal focus:outline-[#2e5b99]" />
+              </label>
               <input hidden name="website" tabIndex={-1} autoComplete="off" />
               <button className="flex w-full items-center justify-between bg-navy px-4 py-3 font-mono text-white hover:bg-[#2e5b99] disabled:opacity-70">
                 {busy ? "Submitting…" : "Submit interest"} <span aria-hidden>→</span>
               </button>
             </fieldset>
             <div role="status" className="mt-4 text-sm text-red-800">
-              {status === "invalid" && "Check your name and email address."}
+              {status === "invalid" && "Check the required fields and try again."}
               {status === "retrying" && "We couldn’t confirm your response. Retrying once…"}
               {status === "failed" && "We couldn’t confirm your response. Your answers are still here. Try again or use the Google Form."}
             </div>

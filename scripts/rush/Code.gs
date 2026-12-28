@@ -1,4 +1,32 @@
-// Bind this script to the chairs' private sheet. See README.md for setup.
+// Run once from the editor with the private response tab selected.
+function setup() {
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = book.getActiveSheet();
+  headersFor(sheet);
+  PropertiesService.getScriptProperties().setProperties({
+    SHEET_ID: book.getId(),
+    TAB_ID: String(sheet.getSheetId()),
+  });
+}
+
+function headersFor(sheet) {
+  const headers = sheet.getRange(1, 1, 1, Math.max(1, sheet.getLastColumn()))
+    .getValues()[0].map(value => String(value).trim());
+  const required = ["Name", "Email", "Phone", "Year", "Major", "Questions"];
+  const metadata = ["Submission ID", "Timestamp"];
+  if (new Set(headers).size !== headers.length ||
+      !required.every(key => headers.includes(key)) ||
+      headers.some(key => !required.includes(key) && !metadata.includes(key))) {
+    throw new Error("Check the response headers in row 1");
+  }
+  const missing = metadata.filter(key => !headers.includes(key));
+  if (missing.length) {
+    sheet.getRange(1, headers.length + 1, 1, missing.length).setValues([missing]);
+    SpreadsheetApp.flush();
+  }
+  return headers.concat(missing);
+}
+
 function doPost(event) {
   const settings = PropertiesService.getScriptProperties();
   const secret = settings.getProperty("RUSH_SCRIPT_SECRET");
@@ -9,33 +37,38 @@ function doPost(event) {
   lock.waitLock(5000);
   try {
     const sheet = SpreadsheetApp.openById(settings.getProperty("SHEET_ID"))
-      .getSheetByName("Website");
-    const headers = sheet.getRange(1, 1, 1, 4).getValues()[0];
-    if (headers.join("|") !== "Submission ID|Timestamp|Name|Email") {
-      throw new Error("Check the Website tab headers");
-    }
+      .getSheetById(Number(settings.getProperty("TAB_ID")));
+    const headers = headersFor(sheet);
+    const values = {
+      "Submission ID": entry.id,
+      Name: entry.name,
+      Email: entry.email,
+      Phone: entry.phone,
+      Year: entry.year,
+      Major: entry.major,
+      Questions: entry.questions,
+    };
 
-    // A retry can arrive after a successful write whose response was lost.
-    const existing = sheet.getRange("A:A").createTextFinder(entry.id)
-      .matchEntireCell(true).findNext();
-    const row = existing ? existing.getRow() : sheet.getLastRow() + 1;
+    // A retry may arrive after a successful write whose response was lost.
+    const idColumn = headers.indexOf("Submission ID") + 1;
+    const last = sheet.getLastRow();
+    const existing = last > 1 && sheet.getRange(2, idColumn, last - 1, 1)
+      .createTextFinder(entry.id).matchEntireCell(true).findNext();
+    const row = sheet.getRange(existing ? existing.getRow() : last + 1, 1, 1, headers.length);
     if (!existing) {
-      sheet.getRange(row, 1, 1, 4).setValues([[
-        entry.id, new Date(), literal(entry.name), literal(entry.email)
-      ]]);
+      // Treat applicant text as literal, even if it starts with a formula.
+      row.setValues([headers.map(key => key === "Timestamp" ? new Date() :
+        values[key] ? "'" + values[key] : "")]);
       SpreadsheetApp.flush();
     }
 
-    const [id, , name, email] = sheet.getRange(row, 1, 1, 4).getValues()[0];
-    return reply({ saved: id === entry.id && name === entry.name && email === entry.email, id: entry.id });
+    const savedRow = row.getValues()[0];
+    const saved = headers.every((key, i) =>
+      key === "Timestamp" ? Boolean(savedRow[i]) : savedRow[i] === values[key]);
+    return reply({ saved, id: entry.id });
   } finally {
     lock.releaseLock();
   }
-}
-
-function literal(value) {
-  // Keep spreadsheet formulas and numeric-looking names as plain text.
-  return "'" + value;
 }
 
 function reply(data) {
