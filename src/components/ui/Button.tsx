@@ -11,6 +11,7 @@ type ButtonProps = {
   arrow?: boolean;
   target?: string;
   rel?: string;
+  onClick?: () => void;
 };
 
 export default function Button({
@@ -21,6 +22,7 @@ export default function Button({
   arrow = true,
   target,
   rel,
+  onClick,
 }: ButtonProps) {
   const colors =
     variant === "light"
@@ -32,6 +34,7 @@ export default function Button({
       href={href}
       target={target}
       rel={rel}
+      onClick={onClick}
       className={`group inline-flex items-center gap-[2px] font-mono text-base ${className}`}
     >
       <span className={`relative overflow-hidden px-3 py-1.5 ${colors}`}>

@@ -578,7 +578,12 @@ export default function NavBar() {
                 {link.label}
               </Link>
             ))}
-            <Button href="/rush" variant={isDark ? "light" : "dark"} className="self-start">
+            <Button
+              href="/rush"
+              variant={isDark ? "light" : "dark"}
+              className="self-start"
+              onClick={() => setOpen(false)}
+            >
               Rush Now
             </Button>
           </nav>
