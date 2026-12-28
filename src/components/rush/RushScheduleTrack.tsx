@@ -258,10 +258,11 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
       cleanup = () => {
         window.removeEventListener("resize", redraw);
         st.kill();
-        gsap.set(
-          rowRefs.current.filter((r): r is HTMLDivElement => Boolean(r)),
-          { clearProps: "transform" },
-        );
+        // Only matters when resizing down to the phone layout. When the
+        // page is leaving, React has already emptied the refs, and GSAP
+        // warns if it is handed nothing to reset.
+        const rows = rowRefs.current.filter((r): r is HTMLDivElement => Boolean(r));
+        if (rows.length) gsap.set(rows, { clearProps: "transform" });
       };
     }
 
