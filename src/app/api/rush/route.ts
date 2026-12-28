@@ -7,7 +7,6 @@ type Entry = {
   phone: string;
   year: string;
   major: string;
-  questions: string;
   website: string;
 };
 
@@ -17,7 +16,6 @@ function valid(entry: Entry) {
     typeof entry.phone === "string" && entry.phone.length <= 30 &&
     (entry.phone === "" || new RegExp("^" + phonePattern + "$").test(entry.phone)) &&
     typeof entry.major === "string" && entry.major.trim() !== "" && entry.major.length <= 120 &&
-    typeof entry.questions === "string" && entry.questions.length <= 500 &&
     typeof entry.id === "string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(entry.id) &&
     typeof entry.name === "string" && entry.name.trim() !== "" && entry.name.length <= 100 &&
     typeof entry.email === "string" && entry.email.length <= 254 &&
@@ -41,12 +39,12 @@ export async function POST(request: Request) {
   const secret = process.env.RUSH_SCRIPT_SECRET;
   if (!url || !secret) return new Response(null, { status: 503 });
 
-  const { id, name, email, phone, year, major, questions } = entry;
+  const { id, name, email, phone, year, major } = entry;
   try {
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ secret, id, name: name.trim(), email, phone, year, major: major.trim(), questions }),
+      body: JSON.stringify({ secret, id, name: name.trim(), email, phone, year, major: major.trim() }),
       signal: AbortSignal.timeout(8000),
     });
     if (response.ok) {

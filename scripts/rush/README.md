@@ -21,7 +21,7 @@ Only rush chairs should have access to the production sheet and its bound script
 1. Paste the following tab-separated line into A1 on a blank tab. The tab name and column order do not matter. Use each header once. Keep this tab separate from Google Form responses.
 
 ```text
-Name	Email	Phone	Year	Major	Questions
+Name	Email	Phone	Year	Major
 ```
 
 2. With that tab selected, open Extensions > Apps Script. Paste Code.gs and save it. In Project Settings add a script property named RUSH_SCRIPT_SECRET with a new random secret.

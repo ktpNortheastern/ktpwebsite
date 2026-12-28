@@ -12,7 +12,7 @@ function setup() {
 function headersFor(sheet) {
   const headers = sheet.getRange(1, 1, 1, Math.max(1, sheet.getLastColumn()))
     .getValues()[0].map(value => String(value).trim());
-  const required = ["Name", "Email", "Phone", "Year", "Major", "Questions"];
+  const required = ["Name", "Email", "Phone", "Year", "Major"];
   const metadata = ["Submission ID", "Timestamp"];
   if (new Set(headers).size !== headers.length ||
       !required.every(key => headers.includes(key)) ||
@@ -46,7 +46,6 @@ function doPost(event) {
       Phone: entry.phone,
       Year: entry.year,
       Major: entry.major,
-      Questions: entry.questions,
     };
 
     // A retry may arrive after a successful write whose response was lost.

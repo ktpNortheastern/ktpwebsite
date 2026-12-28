@@ -69,7 +69,6 @@ export default function RushForm({ fallback }: { fallback: string }) {
             submissionId.current = "";
             setStatus("idle");
           }}>
-            <p className="mt-2 text-sm">Share your details with the rush chairs.</p>
             <fieldset disabled={busy} className="mt-4 space-y-3">
               <label className="block font-medium">
                 Full name
@@ -103,11 +102,6 @@ export default function RushForm({ fallback }: { fallback: string }) {
                     className="mt-1 block w-full border border-navy/50 bg-white p-3 font-normal focus:outline-[#2e5b99]" />
                 </label>
               </div>
-              <label className="block font-medium">
-                Questions <span className="text-sm font-normal">(optional)</span>
-                <textarea name="questions" rows={2} maxLength={500}
-                  className="mt-1 block w-full cursor-text! border border-navy/50 bg-white p-3 font-normal focus:outline-[#2e5b99]" />
-              </label>
               <input hidden name="website" tabIndex={-1} autoComplete="off" />
               <button className="flex w-full items-center justify-between bg-navy px-4 py-3 font-mono text-white hover:bg-[#2e5b99] disabled:opacity-70">
                 {busy ? "Submitting…" : "Submit interest"} <span aria-hidden>→</span>

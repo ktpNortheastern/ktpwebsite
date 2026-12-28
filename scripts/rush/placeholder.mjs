@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { runInNewContext } from "node:vm";
 
-const rows = [["Major", "Questions", "Name", "Phone", "Year", "Email"]];
+const rows = [["Major", "Name", "Phone", "Year", "Email"]];
 const sheet = {
   getSheetId: () => 42,
   getLastColumn: () => rows[0].length,
