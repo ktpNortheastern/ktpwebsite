@@ -79,7 +79,7 @@ export default function MemberCard({
       }}
     >
       {role && (
-        <p className="line-clamp-2 shrink-0 text-center font-sans text-sm leading-tight font-medium uppercase text-black sm:truncate sm:text-base">
+        <p className="shrink-0 wrap-anywhere text-center font-sans text-sm leading-tight font-medium uppercase text-black sm:text-base">
           {role}
         </p>
       )}
@@ -102,7 +102,7 @@ export default function MemberCard({
 
       <div className="absolute inset-x-3 bottom-2 flex flex-col bg-gradient-to-t from-navy from-20% to-transparent px-2 pt-8 pb-2">
         <div className="flex items-start justify-between gap-2">
-          <figcaption className="line-clamp-2 font-sans text-base leading-tight font-medium text-white sm:truncate">
+          <figcaption className="wrap-anywhere font-sans text-base leading-tight font-medium text-white">
             {name}
             {greekLetter ? ` ${greekLetter}` : ""}
           </figcaption>
