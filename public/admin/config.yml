@@ -226,6 +226,36 @@ collections:
         }
       - { label: "Order", name: "order", widget: "number" }
 
+  # One-off sections of the home page. Each is a single file, so it can be
+  # edited but not added or deleted.
+  - name: "home"
+    label: "Home Page"
+    files:
+      - name: "presidential_welcome"
+        label: "Presidential Welcome"
+        file: "content/home/presidential-welcome.md"
+        fields:
+          - { label: "Photo", name: "photo", widget: "image" }
+          - {
+              label: "Photo description",
+              name: "photoAlt",
+              widget: "string",
+              hint: "Who is in the photo, for screen readers, e.g. 'Jane Doe and John Smith, Omega Chapter Presidents'.",
+            }
+          - {
+              label: "Photo crop",
+              name: "photoPosition",
+              widget: "string",
+              required: false,
+              hint: "Which part of the photo stays in the frame, as 'left% top%'. Leave blank for the center. '50% 35%' keeps faces in view on a tall photo.",
+            }
+          - {
+              label: "Letter",
+              name: "letter",
+              widget: "text",
+              hint: "Leave a blank line between paragraphs. Lines with no blank line between them, like the sign-off, stay together.",
+            }
+
   - name: "gallery"
     label: "Gallery"
     folder: "content/gallery"

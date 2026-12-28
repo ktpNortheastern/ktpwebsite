@@ -27,3 +27,15 @@ export function getCollection<T extends Record<string, unknown>>(
 
   return entries;
 }
+
+// Reads one Markdown file, for CMS "file" collections that hold a single
+// entry instead of a folder of them. Throws if the file is missing so a bad
+// path fails the build instead of rendering an empty section.
+export function getEntry<T extends Record<string, unknown>>(
+  collection: string,
+  name: string
+): T {
+  const file = path.join(CONTENT_DIR, collection, `${name}.md`);
+  const { data } = matter(fs.readFileSync(file, "utf-8"));
+  return data as T;
+}
