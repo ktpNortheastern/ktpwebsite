@@ -35,7 +35,7 @@ export default function Button({
       target={target}
       rel={rel}
       onClick={onClick}
-      className={`group inline-flex items-center gap-[2px] font-mono text-base ${className}`}
+      className={`group inline-flex max-sm:min-h-11 items-center gap-[2px] font-mono text-base ${className}`}
     >
       <span className={`relative overflow-hidden px-3 py-1.5 ${colors}`}>
         <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
