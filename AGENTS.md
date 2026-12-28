@@ -63,7 +63,8 @@ PRs use `.github/pull_request_template.md` and issues use `.github/ISSUE_TEMPLAT
 - **Screenshots.** Any visible change gets a before and after at phone and desktop width. Upload images to GitHub (`gh pr create --attach ./after.png`), don't commit them.
 - **Don't list routine checks.** CI runs lint, types and build, so don't repeat that they passed. Do mention anything you checked by hand that CI can't, like how it looks on a phone.
 - **Titles describe what users see**, after the Conventional Commits prefix, like `fix(members): show every class on phones`, not `fix(members): refactor ClassSection`.
-- **Labels:** `bug`, `mobile`, `design`, `a11y`, `content`, `perf`.
+- **Labels:** `bug`, `mobile`, `design`, `a11y`, `content`, `perf`, `feature`.
+- Use `needs-jerome-mihika` on issues, PRs and the status board when Jerome or Mihika needs to act. If only one has the needed access, name that person next to the step. Keep secrets out of the description.
 
 ## Definition of done
 
