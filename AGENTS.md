@@ -21,6 +21,19 @@ Run from the repo root with Bun:
 - Type check: `bunx tsc --noEmit`
 - Build: `bun run build`
 
+Before opening a PR, run lint, types and build above, then run these checks:
+
+- `bun run lint` also rejects raw `<img>` tags. For intentional uses, explain why and disable `@next/next/no-img-element` on that line only.
+- `bun checks/content.mjs` checks required CMS fields, local image paths and unique slugs per collection. Pushes to main use `--warn`.
+- `bun checks/images.mjs` warns about public images over 500 KB.
+- Install Chromium once with `bunx playwright install --only-shell chromium`.
+- `bunx playwright test` starts the built site and checks every page at 390, 768, 1024 and 1440px. Failure screenshots go in `test-results/`.
+  - Pages must fit horizontally and member, Why Rush and project cards must show their text in full.
+  - The mobile menu must open and every header link must load.
+  - Console errors, uncaught exceptions and hydration warnings fail the check.
+  - Tap targets must measure at least 44 by 44px at 390px.
+  - Images must load from the site and decode successfully.
+
 This Next.js version may differ from what you know. Read the guides in `node_modules/next/dist/docs/` before writing Next.js code.
 
 ## How we work
@@ -69,4 +82,4 @@ PRs use `.github/pull_request_template.md` and issues use `.github/ISSUE_TEMPLAT
 
 ## Definition of done
 
-Checked in the browser, types check, lint clean, build passes. CI (`.github/workflows/ci.yml`) runs lint, types and build on every PR. Checking it in the browser is still on you.
+Checked in the browser, types check, lint clean, build passes. CI (`.github/workflows/ci.yml`) runs the checks above on every PR. Checking it in the browser is still on you.
