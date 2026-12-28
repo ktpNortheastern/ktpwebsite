@@ -33,6 +33,7 @@ Before opening a PR, run lint, types and build above, then run these checks:
   - Console errors, uncaught exceptions and hydration warnings fail the check.
   - Tap targets must measure at least 44 by 44px at 390px.
   - Images must load from the site and decode successfully.
+  - Only listed violations in `checks/layout-baseline.ts` warn. Remove each entry in its fix PR and keep the baseline empty before deploy.
 
 This Next.js version may differ from what you know. Read the guides in `node_modules/next/dist/docs/` before writing Next.js code.
 
