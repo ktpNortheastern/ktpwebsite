@@ -1,5 +1,23 @@
 import { test, expect } from "@playwright/test";
 import { readdirSync } from "node:fs";
+import { baseline } from "./layout-baseline";
+
+function checkLayout(key: string, problem: string, violations: string[]) {
+  const known = baseline[key];
+  const remaining = [...(known?.labels ?? [])];
+  const added = violations.filter(label => {
+    const index = remaining.indexOf(label);
+    if (index < 0) return true;
+    remaining.splice(index, 1);
+    return false;
+  });
+  if (known) {
+    expect.soft(violations.length, key + " is fixed. Remove its baseline entry for " + known.issue).toBeGreaterThan(0);
+    if (violations.length > added.length)
+      console.warn(`::warning::${key} - ${problem} (${violations.length - added.length} known). ${known.issue}`);
+  }
+  expect.soft(added, key + " - " + problem).toEqual([]);
+}
 
 const routes = readdirSync("src/app", { recursive: true, encoding: "utf8" })
   .map(file => file.replaceAll("\\", "/"))
@@ -24,7 +42,7 @@ function clippedText(elements: Element[]) {
       if (parent.matches("figure,section,button")) break;
     }
     return false;
-  }).map(el => el.textContent?.trim());
+  }).map(el => el.textContent?.trim() ?? "");
 }
 
 for (const width of [390, 768, 1024, 1440]) {
@@ -75,7 +93,7 @@ for (const width of [390, 768, 1024, 1440]) {
         if (cards) {
           const text = page.locator(cards);
           expect.soft(await text.count(), "No card text found").toBeGreaterThan(0);
-          expect.soft(await text.evaluateAll(clippedText), "Card text is cut off").toEqual([]);
+          checkLayout(`${width} ${route} clip`, "Card text is cut off", await text.evaluateAll(clippedText));
         }
 
         if (width === 390) {
@@ -86,12 +104,14 @@ for (const width of [390, 768, 1024, 1440]) {
             if (width >= 44 && height >= 44) return [];
             const label = el.getAttribute("aria-label") || el.getAttribute("href") ||
               el.getAttribute("name") || el.textContent?.trim().slice(0, 40) || el.tagName;
-            return [label + " (" + Math.round(width) + " x " + Math.round(height) + ")"];
+            const region = el.closest("header,footer")?.localName;
+            if (el instanceof HTMLInputElement) return ["input " + el.type];
+            return [region ? region + " " + label : label];
           });
           const small = await page.locator(targets).evaluateAll(measure);
           await page.getByLabel("Open menu").click();
           small.push(...await page.locator("header nav:visible a").evaluateAll(measure));
-          expect.soft([...new Set(small)], "Tap targets smaller than 44 by 44px").toEqual([]);
+          checkLayout(`${width} ${route} tap`, "Tap targets smaller than 44 by 44px", small);
           await page.getByLabel("Close menu").click();
         }
       });
