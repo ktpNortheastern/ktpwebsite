@@ -21,17 +21,17 @@ for (const { folder, fields, files } of collections) {
     try {
       const { data } = matter(read(file));
       const slug = (data.slug ?? file.split("/").pop().slice(0, -3)).trim().toLowerCase();
-      if (slugs.has(slug)) problem(file, "Duplicate slug also used by " + slugs.get(slug));
+      if (slugs.has(slug)) problem(file, "This entry uses the same address as " + slugs.get(slug));
       slugs.set(slug, file);
       for (const field of entry.fields) {
         const value = String(data[field.name] ?? "").trim();
-        if (!value && field.required !== false) problem(file, "Missing " + field.name);
+        if (!value && field.required !== false) problem(file, "Fill in the required field " + field.name);
         if (!value || field.widget !== "image") continue;
         const path = resolve("public", "." + value);
         if (!/^\/(?![\\/])/.test(value) || !path.startsWith(resolve("public") + sep))
-          problem(file, field.name + " must use a local image path: " + value);
+          problem(file, "Choose an image saved on this site for " + field.name + ". Current value is " + value);
         else if (!statSync(path, { throwIfNoEntry: false })?.isFile())
-          problem(file, "Missing image " + value);
+          problem(file, "The image could not be found at " + value);
       }
     } catch (error) {
       problem(file, error.message);
