@@ -26,6 +26,7 @@ This Next.js version may differ from what you know. Read the guides in `node_mod
 ## How we work
 
 - Work on a branch in its own git worktree, one topic per PR.
+- When work depends on an unmerged PR, target its branch and register the PRs as a native GitHub stack. Independent PRs target `main`.
 - Small slices, one commit per step. Commit each fix on its own once it works, never batch unrelated fixes.
 - Verify every UI change or fix live in the browser before committing, at desktop and phone widths.
 - Delete dead code your change made unused. Mention other dead code in the PR, don't delete it.
