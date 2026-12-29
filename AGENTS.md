@@ -81,6 +81,14 @@ PRs use `.github/pull_request_template.md` and issues use `.github/ISSUE_TEMPLAT
 - Use `needs-jerome-mihika` on issues and PRs when Jerome or Mihika needs to act. If only one has the needed access, name that person next to the step. Keep secrets out of the description.
 - Track launch progress only in the pinned deploy checklist (#14). Link each PR beside its item when opened. Check the item once the PR merges. Keep account setup and live verification separate and check them only when confirmed.
 
+## Reporting CI failures
+
+- Confirm the cause before filing. Search open and closed issues by symptom and component, then add evidence to a matching open issue. Leave resolved issues alone. Link a past fix if the problem has returned.
+- File one issue per underlying problem. Group a shared menu failure across pages and a member card failure across widths. Keep an unrelated form problem separate, even on the same page.
+- Use the visitor's words in titles and failure messages, like "Some menu links are hard to tap on phones". Put pages, widths, affected elements, measurements, expected behavior and steps to reproduce in the body. Attach representative screenshots from `failing-pages` when available.
+- Every phone control needs a clickable area of at least 44 by 44 CSS pixels, even when an accessibility exception would allow less. Prefer expanding the clickable area into free space without overlapping nearby controls.
+- Compare the fix with Figma on phone and desktop. Check spacing, type, alignment and ease of use by hand. Keep unrelated styling intact. Passing CI cannot tell you whether the page looks good.
+
 ## Definition of done
 
 Checked in the browser, types check, lint clean, build passes. CI (`.github/workflows/ci.yml`) runs the checks above on every PR. Checking it in the browser is still on you.
