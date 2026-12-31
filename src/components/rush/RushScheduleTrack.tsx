@@ -1,9 +1,16 @@
 "use client";
 
-import { useEffect, useRef, type RefObject } from "react";
+import { Fragment, useEffect, useRef, type RefObject } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RushEventCard, { type RushEvent } from "@/components/rush/RushEventCard";
+import RushNextUp, {
+  jumpToEvent,
+  restPx,
+  scheduleDistance,
+  schedulePosition,
+  useActiveEvent,
+} from "@/components/rush/RushNextUp";
 import { scramble } from "@/components/motion/ScrambleText";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -15,15 +22,6 @@ const LINE_INSET = 32;
 
 const LINE_GRAY = "#d1d5db"; // gray-300 — the "not reached yet" color.
 const LINE_NAVY = "#0a1d37"; // navy — same as the card titles/text.
-
-// Desktop-only: how much scroll distance the whole pinned reveal takes —
-// mirrors WhyRush's own per-card step distance (400px + a 300px base),
-// scaled to Rush's own event count instead of hardcoding 5. The
-// crossfading card box's actual height lives only in the JSX below
-// (lg:h-[420px]) and is measured live off the DOM in setupDesktop()
-// rather than duplicated as a second number here.
-const STEP_PX = 350;
-const BASE_PX = 300;
 
 type Point = { x: number; y: number };
 
@@ -52,6 +50,9 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
   const dotRefs = useRef<(SVGCircleElement | null)[]>([]);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
   const titleRefs = useRef<(HTMLParagraphElement | null)[]>([]);
+  const active = useActiveEvent(sectionRef, rowRefs, events.length);
+  const next = active ? active.index + 1 : events.length;
+  const onJump = (index: number) => jumpToEvent(sectionRef, rowRefs, index);
 
   // Two overlapping paths sharing the same "d" rather than one path whose
   // color is tweened directly — a `stroke` color tween would recolor the
@@ -218,8 +219,8 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
         { yPercent: 103 },
       );
 
-      const step = 1 / events.length;
-      const totalDistance = (events.length - 1) * STEP_PX + BASE_PX;
+      const totalDistance = scheduleDistance(events.length);
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const scrambled = events.map(() => false);
 
       const st = ScrollTrigger.create({
@@ -227,16 +228,34 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
         start: "top top",
         end: () => `+=${totalDistance}`,
         pin: true,
+        // Stopping between two cards settles on the nearest one. This lives
+        // here because SnapScrollContainer leaves pinned sections alone on
+        // purpose; the timing matches its section snap. Reduced motion swaps
+        // cards at the halfway point, so there is never anything to settle.
+        snap: reducedMotion
+          ? undefined
+          : {
+              snapTo: (value) => {
+                const position = schedulePosition(value * totalDistance, events.length);
+                if (Number.isInteger(position)) return value;
+                return restPx(Math.round(position)) / totalDistance;
+              },
+              directional: false,
+              inertia: false,
+              duration: { min: 0.3, max: 0.6 },
+              ease: "power1.inOut",
+            },
         onUpdate: (self) => {
-          const progress = self.progress;
+          let position = schedulePosition(self.progress * totalDistance, events.length);
+          if (reducedMotion) position = Math.round(position);
 
           rowRefs.current.forEach((row, i) => {
             if (!row) return;
             // Fade the outgoing card so taller cards cannot show behind shorter ones.
-            const nextProgress = gsap.utils.clamp(0, 1, progress / step - i);
+            const nextProgress = gsap.utils.clamp(0, 1, position - i);
             gsap.set(row, { opacity: i === events.length - 1 ? 1 : 1 - nextProgress });
             if (i === 0) return;
-            const localProgress = gsap.utils.clamp(0, 1, (progress - (i - 1) * step) / step);
+            const localProgress = gsap.utils.clamp(0, 1, position - (i - 1));
             gsap.set(row, { yPercent: 103 * (1 - localProgress) });
             if (localProgress > 0 && !scrambled[i]) {
               scrambled[i] = true;
@@ -245,11 +264,10 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
             }
           });
 
-          gsap.set(pathFg, { strokeDashoffset: length * (1 - progress) });
+          const drawn = position / Math.max(1, events.length - 1);
+          gsap.set(pathFg, { strokeDashoffset: length * (1 - drawn) });
           dotRefs.current.forEach((dot, i) => {
-            if (!dot) return;
-            const threshold = events.length > 1 ? i / (events.length - 1) : 0;
-            setDotColor(dot, progress >= threshold, false);
+            if (dot) setDotColor(dot, Math.round(position) >= i, false);
           });
         },
       });
@@ -311,6 +329,9 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
             }}
             r={6}
             fill={LINE_GRAY}
+            className={
+              i === next ? "stroke-[#2e5b99]/40 stroke-[8px] motion-safe:animate-pulse" : undefined
+            }
           />
         ))}
       </svg>
@@ -324,22 +345,32 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
         ref={cardBoxRef}
         className="relative z-10 mr-16 flex flex-col gap-6 lg:h-[420px] lg:overflow-hidden"
       >
+        {active && next < events.length && (
+          <RushNextUp events={events} next={next} onJump={onJump} top={active.cardHeight + 16} />
+        )}
         {events.map((event, i) => (
-          <div
-            key={event.slug}
-            ref={(el) => {
-              rowRefs.current[i] = el;
-            }}
-            className="static lg:absolute lg:inset-0"
-          >
-            <RushEventCard
-              event={event}
-              index={i}
-              titleRef={(el) => {
-                titleRefs.current[i] = el;
+          <Fragment key={event.slug}>
+            {/* On desktop each row covers the whole box, so only its card
+                takes the pointer, and only while it is the current one. A
+                faded-out card is still there and would block the Next bar. */}
+            <div
+              ref={(el) => {
+                rowRefs.current[i] = el;
               }}
-            />
-          </div>
+              className={`pointer-events-none static scroll-mt-[92px] lg:absolute lg:inset-0 [&_.group]:pointer-events-auto ${
+                active && i !== active.index ? "lg:[&_.group]:pointer-events-none" : ""
+              }`}
+            >
+              <RushEventCard
+                event={event}
+                index={i}
+                titleRef={(el) => {
+                  titleRefs.current[i] = el;
+                }}
+              />
+            </div>
+            {i < events.length - 1 && <RushNextUp events={events} next={i + 1} onJump={onJump} />}
+          </Fragment>
         ))}
       </div>
     </div>
