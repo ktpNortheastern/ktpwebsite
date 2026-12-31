@@ -185,8 +185,8 @@ export default function HeroPhotoGrid({
       // moving tiles' background slices straight from cache instead of
       // fetching the original file a second time.
       const bgUrl = imgRef.current?.currentSrc || imgRef.current?.src;
-      // The photo's own horizontal object-position ("79% 0%" on phones,
-      // "50% 0%" above), so the grid always matches its crop.
+      // The photo's own horizontal object-position ("79% 0%" on upright phones,
+      // "50% 0%" elsewhere), so the grid always matches its crop.
       const positionX = imgRef.current
         ? parseFloat(getComputedStyle(imgRef.current).objectPosition) / 100
         : 0.5;
