@@ -22,7 +22,7 @@ export default function FaqPreview() {
     <section
       id="faq-preview"
       data-snap-section
-      className="flex min-h-screen flex-col justify-center bg-white px-6 py-16 md:h-screen md:px-[130px]"
+      className="flex min-h-screen flex-col justify-center bg-white px-6 py-16 md:px-[130px]"
     >
       <p className="font-mono text-sm text-black/50">( FAQ )</p>
       <div className="mt-2 border-t border-black/20" />

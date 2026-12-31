@@ -116,11 +116,14 @@ export default function Statement() {
         className="[mask-image:linear-gradient(to_bottom,transparent,black_45%)]"
       />
       {/* The animated word spans are hidden from assistive tech; the
-          heading's label always carries the real sentence. */}
+          heading's label always carries the real sentence.
+          The section is pinned, so it can't grow past one screen. On short
+          screens the type shrinks instead. Below xl the sentence wraps onto
+          more lines, so it shrinks sooner there. */}
       <h2
         ref={headingRef}
         aria-label={WORDS.join(" ")}
-        className="max-w-5xl text-center font-mono text-5xl font-bold leading-tight text-white md:text-[100px] md:leading-none">
+        className="max-w-5xl text-center font-mono text-5xl font-bold leading-tight text-white md:text-[min(100px,13.1svh)] md:leading-none xl:text-[min(100px,15.4svh)]">
         {WORDS.reduce<ReactNode[]>((acc, word, i) => {
           acc.push(
             <span

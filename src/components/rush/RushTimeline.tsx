@@ -18,8 +18,8 @@ type RushTimelineProps = {
  * cards. Once the scrub finishes, the pin releases and the footer
  * (RushPage's only sibling) is what's already sitting right below.
  *
- * pt/pb match ContactSection's exactly (pt-20/pb-20, md:pt-[110px]/
- * md:pb-[110px]) with the same `justify-center` — Contact's own comment
+ * pt and pb are equal, like ContactSection's (pt-20/pb-20, lg:pt-[110px]/
+ * lg:pb-[110px]) with the same `justify-center` — Contact's own comment
  * covers why: matched top/bottom padding is what makes centering's
  * leftover space split evenly, landing the block dead center with equal
  * breathing room above and below instead of top-heavy.
