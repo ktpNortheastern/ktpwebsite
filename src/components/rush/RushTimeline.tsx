@@ -35,8 +35,12 @@ type RushTimelineProps = {
  * (`items-center`) was the first attempt here, but it centers the much
  * shorter header around its OWN height instead of the row's, sinking it
  * well past where Contact's own title sits despite matching padding.
- * `lg:items-start` on the inner row then just top-aligns both columns to
+ * `xl:items-start` on the inner row then just top-aligns both columns to
  * that shared, already-centered block instead of re-centering either.
+ *
+ * The columns sit side by side from xl. Between lg and xl the header goes on
+ * top: beside it the cards were so narrow, and so tall, that the schedule's
+ * fixed-height box cut off their dates and buttons.
  */
 export default function RushTimeline({ events, applicationsDue, applyUrl }: RushTimelineProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -56,7 +60,7 @@ export default function RushTimeline({ events, applicationsDue, applyUrl }: Rush
             cards already carry the visual weight, so the grid only needs
             to read as a faint texture behind them. */}
         <GridBackground maxAlpha={0.035} />
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-x-16">
+        <div className="flex flex-col gap-10 lg:gap-6 xl:flex-row xl:items-start xl:gap-x-16">
           {/* w-fit + shrink-0, not a fixed px width — sized to whatever
               "( FALL 2026 RUSH SCHEDULE )" actually needs to stay on one
               line, so the schedule column (flex-1, below) picks up exactly
