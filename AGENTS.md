@@ -29,9 +29,9 @@ Before opening a PR, run lint, types and build above, then run these checks:
 - Install Chromium once with `bunx playwright install --only-shell chromium`.
 - `bunx playwright test` starts the built site and checks every page at 390, 768, 1024 and 1440px. Failure screenshots go in `test-results/`.
   - Pages must fit horizontally and member, Why Rush and project cards must show their text in full.
-  - The mobile menu must open and every header link must load.
+  - The mobile menu must open and every expected header link must load. Standalone pages still get page checks.
   - Console errors, uncaught exceptions and hydration warnings fail the check.
-  - Tap targets must measure at least 44 by 44px at 390px.
+  - Tap targets must measure at least 44 by 44px at 390px, including open class options and revealed member links.
   - Images must load from the site and decode successfully.
   - Only listed violations in `checks/layout-baseline.ts` warn. Remove each entry in its fix PR and keep the baseline empty before deploy.
 
