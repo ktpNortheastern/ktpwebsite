@@ -1,6 +1,7 @@
 ---
-title: "Interviews"
-order: 5
-description: "Meet with KTP brothers for a conversation about your interests, experiences, and what you're looking for in a community. Interview details and scheduling information will be sent directly to selected applicants."
+title: Interviews
+order: 7
 inviteOnly: true
+date: '2027-01-27'
+endDate: '2027-01-28'
 ---

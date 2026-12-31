@@ -110,35 +110,29 @@ collections:
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Order", name: "order", widget: "number" }
-      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Description", name: "description", widget: "text", required: false }
       - label: "Invite Only"
         name: "inviteOnly"
         widget: "boolean"
         default: false
-        hint: "Hides Date/Time/Location and shows a single 'Details Found Within Invite' chip instead — use for events like Interviews or invite-only rounds."
-      - {
-          label: "Date",
-          name: "date",
-          widget: "datetime",
-          date_format: "MMM D",
-          time_format: false,
-          required: false,
-          hint: "Leave blank if Invite Only is checked",
-        }
-      - {
-          label: "Time",
-          name: "time",
-          widget: "string",
-          required: false,
-          hint: "e.g. 6:30 PM — leave blank if Invite Only is checked",
-        }
-      - {
-          label: "Location",
-          name: "location",
-          widget: "string",
-          required: false,
-          hint: "Leave blank if Invite Only is checked",
-        }
+        hint: "Dates are public. Invite-only events hide the time and location."
+      - label: "Date"
+        name: "date"
+        widget: "datetime"
+        date_format: "MMM D, YYYY"
+        time_format: false
+        format: "YYYY-MM-DD"
+        required: false
+      - label: "End date"
+        name: "endDate"
+        widget: "datetime"
+        date_format: "MMM D, YYYY"
+        time_format: false
+        format: "YYYY-MM-DD"
+        required: false
+        hint: "Leave blank for a single-day event."
+      - { label: "Time", name: "time", widget: "string", required: false }
+      - { label: "Location", name: "location", widget: "string", required: false }
       - { label: "Image", name: "image", widget: "image", required: false }
 
   - name: "faq"

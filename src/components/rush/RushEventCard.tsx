@@ -4,10 +4,11 @@ import { formatEventDate } from "@/lib/formatEventDate";
 export type RushEvent = {
   slug: string;
   title: string;
-  description: string;
+  description?: string;
   order?: number;
   inviteOnly?: boolean;
-  date?: string;
+  date?: string | Date;
+  endDate?: string | Date;
   time?: string;
   location?: string;
   image?: string;
@@ -22,7 +23,7 @@ type RushEventCardProps = {
 };
 
 export default function RushEventCard({ event, index, titleRef }: RushEventCardProps) {
-  const { title, description, inviteOnly, date, time, location } = event;
+  const { title, description, inviteOnly, date, endDate, time, location } = event;
 
   return (
     <div className="h-full min-h-[200px]">
@@ -54,21 +55,14 @@ export default function RushEventCard({ event, index, titleRef }: RushEventCardP
         </p>
 
         <div className="relative flex w-full flex-col gap-3">
-          {/* No line-clamp — the full description always shows, wrapping
-              onto as many lines as it needs, rather than truncating with
-              an ellipsis. */}
-          <p className="font-sans text-base text-navy/70">{description}</p>
+          {description && <p className="font-sans text-base text-navy/70">{description}</p>}
 
           <div className="flex w-full flex-wrap items-center gap-2">
-            {inviteOnly ? (
-              <Chip>Details Found Within Invite</Chip>
-            ) : (
-              <>
-                {date && <Chip>{formatEventDate(date)}</Chip>}
-                {time && <Chip>{time}</Chip>}
-                {location && <Chip>{location}</Chip>}
-              </>
-            )}
+            <Chip>{inviteOnly ? "Invite only" : "Open"}</Chip>
+            {date && <Chip>{formatEventDate(date)}</Chip>}
+            {endDate && <Chip>{formatEventDate(endDate)}</Chip>}
+            {!inviteOnly && time && <Chip>{time}</Chip>}
+            {!inviteOnly && location && <Chip>{location}</Chip>}
           </div>
         </div>
       </div>
