@@ -55,15 +55,24 @@ function toUtc(day: Date, { hours, minutes }: ClockTime) {
   return date.toISOString().replace(/[-:]|\.\d+/g, "");
 }
 
+type PublicEvent = RushEvent & Required<Pick<RushEvent, "date" | "time" | "location">>;
+
+/** Only events with a public date, time and place show buttons on their card. */
+export function hasEventActions(event: RushEvent): event is PublicEvent {
+  return Boolean(!event.inviteOnly && event.date && event.time && event.location);
+}
+
 /**
  * A link that opens Google Calendar with the event filled in, or null if the
- * event has no clear date, time and place.
+ * event has no clear time or runs over several days, since one time can't say
+ * when each day starts and ends.
  */
-export function googleCalendarUrl(event: RushEvent): string | null {
-  const { title, description, inviteOnly, date, time, location } = event;
-  if (inviteOnly || !date || !time || !location) return null;
+export function googleCalendarUrl(event: PublicEvent): string | null {
+  const { title, description, date, endDate, time, location } = event;
+  if (endDate) return null;
   const when = parseEventTime(time);
-  // The CMS stores dates as midnight UTC, so the UTC day is the event's day.
+  // CMS dates are plain days like 2027-01-13, which JavaScript reads as
+  // midnight UTC, so the UTC day is the event's day.
   const day = new Date(date);
   if (!when || Number.isNaN(day.getTime())) return null;
 
@@ -75,7 +84,7 @@ export function googleCalendarUrl(event: RushEvent): string | null {
     `&text=${encodeURIComponent(`KTP ${title}`)}` +
     `&dates=${dates}` +
     "&ctz=America/New_York" +
-    `&details=${encodeURIComponent(description)}` +
+    (description ? `&details=${encodeURIComponent(description)}` : "") +
     `&location=${encodeURIComponent(eventPlace(location))}`
   );
 }

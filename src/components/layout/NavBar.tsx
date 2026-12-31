@@ -552,7 +552,7 @@ export default function NavBar() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 lg:hidden"
+          className="flex size-11 flex-col items-center justify-center gap-1.5 lg:hidden"
         >
           <span
             className={`h-px w-6 transition-transform duration-200 ${isDark ? "bg-white" : "bg-black"} ${open ? "translate-y-[3.5px] rotate-45" : ""}`}
@@ -564,7 +564,7 @@ export default function NavBar() {
 
         {open && (
           <nav
-            className={`absolute top-full left-0 flex w-full flex-col gap-6 px-6 py-8 lg:hidden ${
+            className={`absolute top-full left-0 flex w-full flex-col gap-2 px-6 py-6 lg:hidden ${
               isDark ? "bg-navy" : "bg-white shadow-[0_4px_4px_rgba(0,0,0,0.15)]"
             }`}
           >
@@ -573,7 +573,7 @@ export default function NavBar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`font-sans text-lg transition-colors duration-200 ${isDark ? "text-white hover:text-white/70" : "text-black hover:text-black/70"}`}
+                className={`flex min-h-11 items-center font-sans text-lg transition-colors duration-200 ${isDark ? "text-white hover:text-white/70" : "text-black hover:text-black/70"}`}
               >
                 {link.label}
               </Link>

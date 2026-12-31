@@ -7,7 +7,10 @@
     <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
   </head>
   <body>
-    <!-- Include the script that builds the page and powers Decap CMS -->
+    <script>window.CMS_MANUAL_INIT = true;</script>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <script>
+      CMS.init({ config: { backend: { base_url: location.origin } } });
+    </script>
   </body>
 </html>

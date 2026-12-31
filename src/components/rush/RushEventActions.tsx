@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { RushEvent } from "@/components/rush/RushEventCard";
-import { eventPlace, googleCalendarUrl } from "@/lib/eventCalendar";
+import { eventPlace, googleCalendarUrl, hasEventActions } from "@/lib/eventCalendar";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -14,8 +14,6 @@ const BUTTON =
 /** Calendar and map links for an event with a public date, time and place. */
 export default function RushEventActions({ event }: { event: RushEvent }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { title, inviteOnly, date, time, location } = event;
-  const show = !inviteOnly && date && time && location;
 
   // On desktop the cards are stacked, so most of them are out of sight or
   // under another card. `inert` keeps their links from being clicked or
@@ -56,13 +54,14 @@ export default function RushEventActions({ event }: { event: RushEvent }) {
     };
   }, []);
 
-  if (!show) return null;
+  if (!hasEventActions(event)) return null;
 
+  const { title, location } = event;
   const calendar = googleCalendarUrl(event);
   const map = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(eventPlace(location))}`;
   return (
     <div ref={ref} className="mt-1 flex w-full flex-wrap gap-2 transition-opacity duration-200 motion-reduce:transition-none">
-      {/* Left out when the time is unclear, rather than saving a wrong one. */}
+      {/* Left out when the day or time is unclear, rather than saving a wrong one. */}
       {calendar && (
         <a
           href={calendar}

@@ -43,7 +43,7 @@ export default function Footer() {
           <p className="mt-2 font-mono text-sm text-white/60">
             For the love of technology.
           </p>
-          <div className="mt-6 flex items-center gap-4">
+          <div className="mt-6 flex items-center gap-1 sm:gap-4">
             {socials.map(({ label, href, Icon }) => (
               <a
                 key={label}
@@ -51,7 +51,7 @@ export default function Footer() {
                 aria-label={label}
                 target={href.startsWith("mailto:") ? undefined : "_blank"}
                 rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                className="text-white/70 transition-colors duration-200 hover:text-white"
+                className="max-sm:grid max-sm:size-11 max-sm:place-items-center text-white/70 transition-colors duration-200 hover:text-white"
               >
                 <Icon />
               </a>
@@ -82,14 +82,14 @@ function FooterColumn({
   return (
     <div>
       <p className="font-sans font-medium">{title}</p>
-      <ul className="mt-3 flex flex-col gap-2">
+      <ul className="mt-3 flex flex-col sm:gap-2">
         {items.map((item) => (
           <li key={item.label}>
             <a
               href={item.href}
               target={item.href.startsWith("http") ? "_blank" : undefined}
               rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-              className="font-sans text-sm text-white/70 transition-colors duration-200 hover:text-white"
+              className="max-sm:inline-flex max-sm:min-h-11 max-sm:min-w-11 max-sm:items-center font-sans text-sm text-white/70 transition-colors duration-200 hover:text-white"
             >
               {item.label}
             </a>
@@ -108,14 +108,14 @@ function FooterSocials({
   return (
     <div>
       <p className="font-sans font-medium">Socials</p>
-      <ul className="mt-3 flex flex-col gap-2">
+      <ul className="mt-3 flex flex-col sm:gap-2">
         {items.map(({ label, href }) => (
           <li key={label}>
             <a
               href={href}
               target={href.startsWith("mailto:") ? undefined : "_blank"}
               rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-              className="font-sans text-sm text-white/70 transition-colors duration-200 hover:text-white"
+              className="max-sm:inline-flex max-sm:min-h-11 max-sm:min-w-11 max-sm:items-center font-sans text-sm text-white/70 transition-colors duration-200 hover:text-white"
             >
               {label}
             </a>
