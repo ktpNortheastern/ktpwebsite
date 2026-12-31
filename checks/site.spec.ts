@@ -122,7 +122,11 @@ for (const width of [390, 768, 1024, 1440]) {
           const targets = "a[href],button,input,textarea,select,[role=button],figure,[data-slot-id]";
           const measure = (elements: Element[]) => elements.flatMap(el => {
             if (!el.checkVisibility({ opacityProperty: true })) return [];
-            const { width, height } = el.getBoundingClientRect();
+            const box = el.getBoundingClientRect();
+            const width = box.width;
+            // The animated link row can clip an otherwise full-size button.
+            const height = el.matches("figure a") && el.parentElement
+              ? Math.min(box.height, el.parentElement.clientHeight) : box.height;
             if (width >= 44 && height >= 44) return [];
             const label = el.getAttribute("aria-label") || el.getAttribute("href") ||
               el.getAttribute("name") || el.textContent?.trim().slice(0, 40) || el.tagName;
@@ -134,7 +138,8 @@ for (const width of [390, 768, 1024, 1440]) {
               region === "header" ? "Some menu links and buttons are too small on phones" :
               region === "footer" ? "Some footer links are too small on phones" :
               el.closest("form") ? "Some form fields and buttons are too small on phones" :
-              name === "Jump to a class" ? "The class picker is hard to tap on phones" :
+              el.matches("figure a") ? "Member contact links are hard to tap on phones" :
+              name === "Jump to a class" || el.matches('[role="option"]') ? "The class picker is hard to tap on phones" :
               "Some buttons and links are too small on phones";
             const visible = el.closest("label")?.querySelector("span:not([aria-hidden])")?.textContent ||
               el.querySelector(":scope > span > span")?.textContent ||
@@ -148,11 +153,33 @@ for (const width of [390, 768, 1024, 1440]) {
           const small = await page.locator(targets).evaluateAll(measure);
           await page.getByLabel("Open menu").click();
           const menu = await page.locator("header nav:visible a").evaluateAll(measure);
-          small.push(...menu);
-          checkLayout(route, width, "tap", small);
-          if (menu.length && test.info().errors.length)
+          if (menu.length)
             await page.screenshot({ path: test.info().outputPath("open-menu.png") });
           await page.getByLabel("Close menu").click();
+          small.push(...menu);
+
+          if (route === "/members") {
+            await page.getByLabel("Jump to a class").tap();
+            const options = page.getByRole("listbox").getByRole("option");
+            await expect(options.first(), "The class picker should show the available classes").toBeVisible();
+            const rows = await options.evaluateAll(measure);
+            if (rows.length) await page.screenshot({ path: test.info().outputPath("class-picker.png") });
+            small.push(...rows);
+            await page.keyboard.press("Escape");
+
+            const cards = page.locator("figure:has(a[href])");
+            if (await cards.count()) {
+              await cards.first().tap();
+              // Open the remaining cards together so the test stays fast as the roster grows.
+              await cards.evaluateAll(items => items.slice(1).forEach(el => (el as HTMLElement).click()));
+              const links = cards.locator("a[href]");
+              await expect.poll(() => links.evaluateAll(items => items.every(el =>
+                el.checkVisibility({ opacityProperty: true }) && getComputedStyle(el.parentElement!).opacity === "1"
+              )), { message: "Tapping a member should reveal their contact links" }).toBe(true);
+              small.push(...await links.evaluateAll(measure));
+            }
+          }
+          checkLayout(route, width, "tap", small);
         }
       });
     }
