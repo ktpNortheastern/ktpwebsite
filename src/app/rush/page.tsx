@@ -5,6 +5,7 @@ import RushTimeline from "@/components/rush/RushTimeline";
 
 export const metadata: Metadata = {
   title: "Rush | KTP Northeastern",
+  description: "See the Spring 2027 rush schedule for Kappa Theta Pi at Northeastern University.",
 };
 
 export default function RushPage() {

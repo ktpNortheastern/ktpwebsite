@@ -4,6 +4,7 @@ import MembersView, { type ClassEntry, type MemberEntry } from "@/components/mem
 
 export const metadata: Metadata = {
   title: "Members | KTP Northeastern",
+  description: "Meet the brothers of Kappa Theta Pi at Northeastern University.",
 };
 
 // Executive Board keeps a manually-curated order (its own `order` field,
