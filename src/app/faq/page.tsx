@@ -5,6 +5,7 @@ import GridBackground from "@/components/ui/GridBackground";
 
 export const metadata: Metadata = {
   title: "FAQ | KTP Northeastern",
+  description: "Answers to common questions about Kappa Theta Pi and rush at Northeastern University.",
 };
 
 type FaqEntry = {

@@ -35,9 +35,16 @@ const ebGaramond = EB_Garamond({
   weight: ["600"],
 });
 
+// Link previews: every page shares opengraph-image.jpg and gets its own title
+// and description filled in by Next. Don't set `openGraph` on a page, because
+// that replaces everything here, picture included.
 export const metadata: Metadata = {
+  // Previews need full URLs. SITE_URL is read when the site is built.
+  metadataBase: new URL(process.env.SITE_URL || "https://ktpneu.org"),
   title: "KTP Northeastern",
   description: "Kappa Theta Pi - Northeastern University Chapter",
+  openGraph: { type: "website", siteName: "KTP Northeastern", url: "./" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

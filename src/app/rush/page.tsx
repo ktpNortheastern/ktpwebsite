@@ -5,6 +5,7 @@ import type { RushEvent } from "@/components/rush/RushEventCard";
 
 export const metadata: Metadata = {
   title: "Rush | KTP Northeastern",
+  description: "See the rush schedule and apply to Kappa Theta Pi at Northeastern University.",
 };
 
 // TODO(design feedback): "Applications are due 9/16" is page copy, not a

@@ -4,6 +4,7 @@ import GalleryCanvas, { type GalleryEntry } from "@/components/gallery/GalleryCa
 
 export const metadata: Metadata = {
   title: "Gallery | KTP Northeastern",
+  description: "Photos of the brothers of Kappa Theta Pi at Northeastern University.",
 };
 
 export default function GalleryPage() {
