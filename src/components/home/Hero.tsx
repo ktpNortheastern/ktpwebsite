@@ -98,10 +98,12 @@ export default function Hero() {
   }, []);
 
   return (
+    // svh on phones: h-screen runs behind the browser's bottom bar, which
+    // hid the scroll hint.
     <section
       ref={sectionRef}
       data-snap-section
-      className="relative flex h-screen flex-col overflow-hidden bg-navy pt-[var(--nav-h)]"
+      className="relative flex h-screen max-md:h-svh flex-col overflow-hidden bg-navy pt-[var(--nav-h)]"
     >
       {/* No spacer here — the photo starts immediately below the header,
           and NavBar's fixed wordmark overlay sits directly on top of it
@@ -110,13 +112,15 @@ export default function Hero() {
           still actually over the photo right now, rather than guessing
           from a fixed scroll-timeline fraction. */}
       <div data-hero-photo ref={photoRef} className="relative flex-1 overflow-hidden">
+        {/* The group stands right of center, so phones crop around them.
+            HeroPhotoGrid reads this position to line up its tiles. */}
         <Image
           ref={photoImgRef}
           src="/images/homepage.png"
           alt=""
           fill
           priority
-          className="object-cover object-top"
+          className="object-cover object-top max-md:object-[79%_0%]"
         />
         <HeroPhotoGrid containerRef={photoRef} imgRef={photoImgRef} />
         <div className="absolute inset-0 bg-black/30" />
@@ -138,7 +142,7 @@ export default function Hero() {
 
         <p
           ref={scrollHintRef}
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 will-change-transform font-mono text-sm font-bold text-white"
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap will-change-transform font-mono text-sm font-bold text-white"
         >
           vv scroll down to learn more vv
         </p>

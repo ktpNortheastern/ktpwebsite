@@ -5,7 +5,7 @@ import { gsap } from "gsap";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
 
 // Intrinsic size of /public/images/homepage.png — needed to replicate the
-// exact object-fit:cover/object-top math the real <Image> uses, so each
+// exact object-fit:cover/object-position math the real <Image> uses, so each
 // tile's grid position (and, for the moving ones, its background slice)
 // lines up pixel-for-pixel with the photo underneath.
 const IMG_W = 1440;
@@ -81,11 +81,11 @@ interface Geometry {
   safeList: [number, number][];
 }
 
-function computeGeometry(w: number, h: number, bgUrl: string | undefined): Geometry {
+function computeGeometry(w: number, h: number, bgUrl: string | undefined, positionX: number): Geometry {
   const scale = Math.max(w / IMG_W, h / IMG_H);
   const renderedW = IMG_W * scale;
   const renderedH = IMG_H * scale;
-  const offsetX = (renderedW - w) / 2; // object-cover centers horizontally
+  const offsetX = (renderedW - w) * positionX;
   const offsetY = 0; // object-top: cropped from the bottom only
 
   const size = pickCellSize(w);
@@ -185,7 +185,12 @@ export default function HeroPhotoGrid({
       // moving tiles' background slices straight from cache instead of
       // fetching the original file a second time.
       const bgUrl = imgRef.current?.currentSrc || imgRef.current?.src;
-      const geom = computeGeometry(w, h, bgUrl);
+      // The photo's own horizontal object-position ("79% 0%" on phones,
+      // "50% 0%" above), so the grid always matches its crop.
+      const positionX = imgRef.current
+        ? parseFloat(getComputedStyle(imgRef.current).objectPosition) / 100
+        : 0.5;
+      const geom = computeGeometry(w, h, bgUrl, positionX);
       geomRef.current = geom;
 
       const pool = [...geom.safeList];
