@@ -39,6 +39,18 @@ type RushTimelineProps = {
 export default function RushTimeline({ events }: RushTimelineProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
+  if (events.length === 0) {
+    return (
+      <section
+        data-snap-section
+        className="relative isolate grid min-h-svh place-items-center bg-[#fafafa] px-6 py-20 text-center"
+      >
+        <GridBackground />
+        <RushHeader />
+      </section>
+    );
+  }
+
   // The plain div is what React adds and removes. Pinning wraps the
   // section in a GSAP spacer div that React doesn't know about, so if the
   // section were the top node, leaving the page would crash React when it
