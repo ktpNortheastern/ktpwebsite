@@ -158,7 +158,7 @@ export default function RushNextUp({ events, next, onJump, top }: RushNextUpProp
         <span aria-hidden className="h-3.5 w-1.5 bg-[#2e5b99] motion-safe:animate-pulse" />
       </span>
       {/* Phones are too narrow for one line, so the title gets its own. */}
-      <span className="order-last w-full text-left font-bold text-navy sm:order-none sm:w-auto sm:min-w-0 sm:flex-1 sm:truncate">
+      <span className="order-last w-full text-left font-bold text-navy sm:order-none sm:w-auto sm:min-w-0 sm:flex-1">
         {String(next + 1).padStart(2, "0")} {events[next].title}
       </span>
       <span className="ml-auto shrink-0 text-navy/70">{events.length - next} more ↓</span>

@@ -10,29 +10,13 @@ type ClassSectionProps = {
   onToggle: () => void;
 };
 
-// Matches the Figma reference (node 3278:382): cards share a single grid
-// border rather than sitting apart with a gap, and a short last row is
-// padded out with empty bordered cells so the grid always resolves to a
-// clean rectangle instead of a ragged edge. Column count changes per
-// breakpoint, so — same trick GalleryGrid uses for its masonry columns —
-// each breakpoint gets its own full grid markup toggled by Tailwind
-// visibility classes, rather than one grid whose filler count could only
-// ever be right for one column count at a time.
-// Five across at lg is the mock's grid — it puts the cards at roughly their
-// native 232px on a 1448px screen. Column counts step down from there so the
-// cards never get narrower than that ratio: md tops out at 4 because the
-// 130px gutters only leave ~508px there. Phones get 2 across: at 3 the
-// ~119px cards truncated nearly every name and role.
-const BREAKPOINTS: { cols: number; wrapperClass: string }[] = [
-  { cols: 2, wrapperClass: "grid grid-cols-2 sm:hidden" },
-  { cols: 4, wrapperClass: "hidden sm:grid sm:grid-cols-4 lg:hidden" },
-  { cols: 5, wrapperClass: "hidden lg:grid lg:grid-cols-5" },
+// Only the empty cells that finish the last row depend on the column count.
+const fillers = [
+  { cols: 2, visibility: "sm:hidden" },
+  { cols: 3, visibility: "hidden sm:block lg:hidden" },
+  { cols: 4, visibility: "hidden lg:block xl:hidden" },
+  { cols: 5, visibility: "hidden xl:block" },
 ];
-
-function EmptySlot() {
-  return <div aria-hidden className="aspect-[232/303] border-r border-b border-black/20" />;
-}
-
 export default function ClassSection({
   index,
   slug,
@@ -78,31 +62,31 @@ export default function ClassSection({
             No members listed yet — check back soon.
           </p>
         ) : (
-          <div className="mb-6 border-t border-l border-black/20">
-            {BREAKPOINTS.map(({ cols, wrapperClass }) => {
+          <div className="mb-6 grid grid-cols-2 border-t border-l border-black/20 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {members.map((member, i) => (
+              <MemberCard
+                key={member.slug}
+                index={i}
+                name={member.name}
+                photo={member.photo}
+                major={member.major}
+                classYear={member.classYear}
+                role={member.role}
+                pledgeClass={member.pledgeClass}
+                linkedin={member.linkedin}
+                email={member.email}
+              />
+            ))}
+            {fillers.map(({ cols, visibility }) => {
               const remainder = members.length % cols;
-              const fillerCount = remainder === 0 ? 0 : cols - remainder;
-              return (
-                <div key={cols} className={wrapperClass}>
-                  {members.map((member, i) => (
-                    <MemberCard
-                      key={member.slug}
-                      index={i}
-                      name={member.name}
-                      photo={member.photo}
-                      major={member.major}
-                      classYear={member.classYear}
-                      role={member.role}
-                      pledgeClass={member.pledgeClass}
-                      linkedin={member.linkedin}
-                      email={member.email}
-                    />
-                  ))}
-                  {Array.from({ length: fillerCount }, (_, i) => (
-                    <EmptySlot key={i} />
-                  ))}
-                </div>
-              );
+              if (!remainder) return null;
+              return Array.from({ length: cols - remainder }, (_, i) => (
+                <div
+                  key={`${cols}-${i}`}
+                  aria-hidden
+                  className={`aspect-[232/303] border-r border-b border-black/20 ${visibility}`}
+                />
+              ));
             })}
           </div>
         ))}
