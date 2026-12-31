@@ -45,7 +45,7 @@ export default function RushEventCard({ event, index, titleRef }: RushEventCardP
         <div className="relative mb-2 flex w-full items-center gap-2">
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#2e5b99]" />
           <span className="font-mono text-xs font-bold tracking-wide text-navy/60 uppercase">
-            Event {String(index + 1).padStart(2, "0")}
+            {date || inviteOnly ? "Event" : "Sample event"} {String(index + 1).padStart(2, "0")}
           </span>
         </div>
 
@@ -59,17 +59,19 @@ export default function RushEventCard({ event, index, titleRef }: RushEventCardP
               an ellipsis. */}
           <p className="font-sans text-base text-navy/70">{description}</p>
 
-          <div className="flex w-full flex-wrap items-center gap-2">
-            {inviteOnly ? (
-              <Chip>Details Found Within Invite</Chip>
-            ) : (
-              <>
-                {date && <Chip>{formatEventDate(date)}</Chip>}
-                {time && <Chip>{time}</Chip>}
-                {location && <Chip>{location}</Chip>}
-              </>
-            )}
-          </div>
+          {(inviteOnly || date) && (
+            <div className="flex w-full flex-wrap items-center gap-2">
+              {inviteOnly ? (
+                <Chip>Details Found Within Invite</Chip>
+              ) : (
+                <>
+                  {date && <Chip>{formatEventDate(date)}</Chip>}
+                  {time && <Chip>{time}</Chip>}
+                  {location && <Chip>{location}</Chip>}
+                </>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </div>
