@@ -136,8 +136,8 @@ export default function MemberCard({
             row can't transition in on mount. */}
         {hasLinks && (
           <div
-            className={`flex items-center gap-3 overflow-hidden transition-[max-height,margin-top,opacity] duration-200 ease-out ${
-              revealed ? "mt-2 max-h-6 opacity-100" : "mt-0 max-h-0 opacity-0"
+            className={`flex items-center gap-3 overflow-hidden transition-[max-height,margin-top,margin-bottom,opacity] duration-200 ease-out max-sm:-mx-2 max-sm:gap-0 max-sm:*:grid max-sm:*:size-11 max-sm:*:place-items-center ${
+              revealed ? "mt-2 max-h-6 opacity-100 max-sm:mt-0 max-sm:-mb-3 max-sm:max-h-11" : "mt-0 max-h-0 opacity-0"
             }`}
           >
             {linkedin && (
