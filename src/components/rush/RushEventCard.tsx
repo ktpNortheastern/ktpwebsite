@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import RushEventActions from "@/components/rush/RushEventActions";
 import { formatEventDate } from "@/lib/formatEventDate";
 
 export type RushEvent = {
@@ -26,7 +27,7 @@ export default function RushEventCard({ event, index, titleRef }: RushEventCardP
   const { title, description, inviteOnly, date, endDate, time, location } = event;
 
   return (
-    <div className="h-full">
+    <div data-rush-card className="h-full">
       {/* Terminal-window styling for the "retro tech" pass: a mono-font
           "EVENT NN" label bar (echoing the gallery node cards' "PICTURE
           NN" + dot treatment) up top, then the title, then description +
@@ -64,6 +65,7 @@ export default function RushEventCard({ event, index, titleRef }: RushEventCardP
             {!inviteOnly && time && <Chip>{time}</Chip>}
             {!inviteOnly && location && <Chip>{location}</Chip>}
           </div>
+          <RushEventActions event={event} />
         </div>
       </div>
     </div>

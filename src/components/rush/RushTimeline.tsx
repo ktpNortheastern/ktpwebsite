@@ -5,6 +5,7 @@ import RushHeader from "@/components/rush/RushHeader";
 import GridBackground from "@/components/ui/GridBackground";
 import RushScheduleTrack from "@/components/rush/RushScheduleTrack";
 import type { RushEvent } from "@/components/rush/RushEventCard";
+import { hasEventActions } from "@/lib/eventCalendar";
 
 type RushTimelineProps = {
   events: RushEvent[];
@@ -33,11 +34,17 @@ type RushTimelineProps = {
  * (`items-center`) was the first attempt here, but it centers the much
  * shorter header around its OWN height instead of the row's, sinking it
  * well past where Contact's own title sits despite matching padding.
- * `lg:items-start` on the inner row then just top-aligns both columns to
+ * `items-start` on the inner row then just top-aligns both columns to
  * that shared, already-centered block instead of re-centering either.
+ *
+ * The columns sit side by side from lg. Once any event shows its calendar and
+ * directions buttons, the header goes on top until xl instead: beside it the
+ * cards are so narrow, and so tall with buttons, that the schedule's
+ * fixed-height box would cut them off.
  */
 export default function RushTimeline({ events }: RushTimelineProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const hasActions = events.some(hasEventActions);
 
   if (events.length === 0) {
     return (
@@ -66,7 +73,13 @@ export default function RushTimeline({ events }: RushTimelineProps) {
             cards already carry the visual weight, so the grid only needs
             to read as a faint texture behind them. */}
         <GridBackground maxAlpha={0.035} />
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-x-16">
+        <div
+          className={`flex flex-col gap-10 ${
+            hasActions
+              ? "lg:gap-6 xl:flex-row xl:items-start xl:gap-x-16"
+              : "lg:flex-row lg:items-start lg:gap-x-16"
+          }`}
+        >
           <div className="lg:w-fit lg:shrink-0">
             <RushHeader />
           </div>
