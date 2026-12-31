@@ -231,7 +231,11 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
           const progress = self.progress;
 
           rowRefs.current.forEach((row, i) => {
-            if (i === 0 || !row) return;
+            if (!row) return;
+            // Fade the outgoing card so taller cards cannot show behind shorter ones.
+            const nextProgress = gsap.utils.clamp(0, 1, progress / step - i);
+            gsap.set(row, { opacity: i === events.length - 1 ? 1 : 1 - nextProgress });
+            if (i === 0) return;
             const localProgress = gsap.utils.clamp(0, 1, (progress - (i - 1) * step) / step);
             gsap.set(row, { yPercent: 103 * (1 - localProgress) });
             if (localProgress > 0 && !scrambled[i]) {
@@ -262,7 +266,7 @@ export default function RushScheduleTrack({ events, sectionRef }: RushScheduleTr
         // page is leaving, React has already emptied the refs, and GSAP
         // warns if it is handed nothing to reset.
         const rows = rowRefs.current.filter((r): r is HTMLDivElement => Boolean(r));
-        if (rows.length) gsap.set(rows, { clearProps: "transform" });
+        if (rows.length) gsap.set(rows, { clearProps: "transform,opacity" });
       };
     }
 

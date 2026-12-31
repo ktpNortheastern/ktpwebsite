@@ -26,7 +26,7 @@ export default function RushEventCard({ event, index, titleRef }: RushEventCardP
   const { title, description, inviteOnly, date, endDate, time, location } = event;
 
   return (
-    <div className="h-full min-h-[200px]">
+    <div className="h-full">
       {/* Terminal-window styling for the "retro tech" pass: a mono-font
           "EVENT NN" label bar (echoing the gallery node cards' "PICTURE
           NN" + dot treatment) up top, then the title, then description +
