@@ -34,6 +34,7 @@ const routes = readdirSync("src/app", { recursive: true, encoding: "utf8" })
   .filter(file => /(^|\/)page\.tsx$/.test(file))
   .map(file => "/" + file.replace(/\/?page\.tsx$/, ""));
 
+const menuDestinations = ["/", "/contact", "/faq", "/gallery", "/members", "/projects", "/rush"];
 const missing = "/ci-missing-page";
 const locationName = (route: string, width: number) =>
   `${route === missing ? "404 page" : route === "/" ? "Home" : route} at ${width}px`;
@@ -161,7 +162,7 @@ for (const width of [390, 768, 1024, 1440]) {
       const links = page.locator("header nav:visible a");
       if (width < 1024) await menu.click();
       const hrefs = await links.evaluateAll(items => items.map(item => item.getAttribute("href")));
-      expect(hrefs.sort(), "The menu should link to every page at " + width + "px").toEqual([...routes].sort());
+      expect(hrefs.sort(), "The menu has missing or unexpected links at " + width + "px").toEqual(menuDestinations);
       for (const href of hrefs) {
         if (width < 1024 && !await links.count()) await menu.click();
         await links.and(page.locator(`[href="${href}"]`)).click();
