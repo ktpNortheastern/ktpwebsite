@@ -89,6 +89,7 @@ export default function MemberCard({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             ref={checkAlreadyFailed}
+            loading="lazy"
             src={photo}
             alt={name}
             onError={() => setPhotoFailed(true)}
