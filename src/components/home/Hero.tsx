@@ -133,7 +133,7 @@ export default function Hero() {
           className="absolute inset-x-0 bottom-32 flex flex-col gap-0.5 px-6 font-mono text-base leading-none font-bold text-white md:bottom-40 md:px-[60px] md:text-[30px]"
         >
           <p>omega chapter @ northeastern university</p>
-          <p>the premiere technology fraternity in the nation</p>
+          <p>the premier technology fraternity in the nation</p>
         </div>
 
         <p

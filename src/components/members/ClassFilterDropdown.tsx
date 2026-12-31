@@ -91,13 +91,13 @@ export default function ClassFilterDropdown({
         aria-label="Jump to a class"
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex items-stretch gap-1.5 font-mono text-sm text-black"
+        className="flex max-sm:min-h-11 items-stretch gap-1.5 font-mono text-sm text-black"
       >
         {/* Fixed width rather than min-width so swapping the placeholder for a
             class name doesn't resize the control, and so the list can line up
             with this box exactly as the mock has it. Sized to fit the longest
             label ("Executive Board"). */}
-        <span className="w-[152px] border border-black px-3 py-[5px] text-left leading-none">
+        <span className="max-sm:flex max-sm:items-center w-[152px] border border-black px-3 py-[5px] text-left leading-none">
           {selected ? shortLabel(selected.name) : "Select Class"}
         </span>
         <span aria-hidden className="grid w-[22px] place-items-center border border-black">
@@ -155,7 +155,7 @@ function Row({
         onClick={onSelect}
         // Hover borrows the picked row's own treatment (italic blue on a pale
         // blue fill) rather than inventing a third state for it.
-        className={`block w-full border px-3 py-[5px] text-left font-mono text-sm leading-none transition-colors duration-150 hover:border-[#2e5b99] hover:bg-[#e7eff9] hover:text-[#2e5b99] hover:italic ${
+        className={`block w-full max-sm:min-h-11 border px-3 py-[5px] text-left font-mono text-sm leading-none transition-colors duration-150 hover:border-[#2e5b99] hover:bg-[#e7eff9] hover:text-[#2e5b99] hover:italic ${
           selected
             ? "border-[#2e5b99] bg-[#e7eff9] text-[#2e5b99] italic"
             : "border-black bg-[#fafafa] text-black"
