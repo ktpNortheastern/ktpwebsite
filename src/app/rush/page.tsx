@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getCollection } from "@/lib/content";
+import type { RushEvent } from "@/components/rush/RushEventCard";
 import RushTimeline from "@/components/rush/RushTimeline";
 
 export const metadata: Metadata = {
@@ -6,6 +8,6 @@ export const metadata: Metadata = {
 };
 
 export default function RushPage() {
-  // Keep the schedule unpublished until the rush chairs confirm the events.
-  return <RushTimeline events={[]} />;
+  const events = getCollection<RushEvent>("rush-events");
+  return <RushTimeline events={events} />;
 }
