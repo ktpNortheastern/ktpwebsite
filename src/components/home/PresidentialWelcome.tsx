@@ -24,14 +24,14 @@ export default function PresidentialWelcome({
       id="presidential-welcome"
       data-snap-section
       data-snap-through
-      className="flex min-h-screen flex-col items-center justify-center gap-8 bg-navy px-6 pt-[100px] pb-16 md:px-16 lg:flex-row lg:items-start lg:px-[100px] xl:gap-16"
+      className="grid min-h-screen place-content-center justify-items-center gap-8 bg-navy px-6 pt-[100px] pb-16 md:px-16 lg:px-[100px] min-[1200px]:grid-cols-[380px_minmax(0,622px)] xl:gap-16"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={photo}
         alt={photoAlt}
         style={{ objectPosition: photoPosition || "50% 50%" }}
-        className="aspect-5/4 w-full max-w-[480px] shrink-0 object-cover lg:aspect-2/3 lg:w-1/3 lg:max-w-[380px]"
+        className="aspect-5/4 w-full max-w-[480px] object-cover min-[1200px]:aspect-auto min-[1200px]:h-full"
       />
       <div className="w-full max-w-[622px]">
         <ScrambleText
@@ -39,7 +39,7 @@ export default function PresidentialWelcome({
           text="Presidential Welcome"
           className="font-mono text-2xl font-bold text-white"
         />
-        <div className="mt-3 flex flex-col gap-4 font-sans text-base leading-relaxed text-white/80">
+        <div className="mt-3 flex flex-col gap-4 font-sans text-base leading-relaxed text-white/80 min-[1200px]:gap-2.5 min-[1200px]:text-[15px] min-[1200px]:leading-[22px]">
           {paragraphs.map((paragraph, i) => (
             // pre-line keeps single line breaks, like the sign-off's.
             <p key={i} className="whitespace-pre-line">
