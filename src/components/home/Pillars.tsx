@@ -11,13 +11,13 @@ const PILLARS = [
     title: "Alumni Connections",
     body:
       "Our alumni are spread out across the world and work on cutting-edge technologies. They work at a plethora of companies — from tech companies like Microsoft, Amazon, Facebook, Apple, and Google, to startups, consulting firms, financial technology firms, and more!",
-    image: "/images/uploads/img-13.jpg",
+    image: "/images/uploads/img-96.jpg",
   },
   {
     title: "Professional Development",
     body:
       "Through events like interview training, resume building, one-on-one mentorship, private company recruiting, and more, KTP aims to prepare members for success in any technology-related career. We take pride in developing the tech leaders of the future.",
-    image: "/images/uploads/img-33.jpg",
+    image: "/images/uploads/img-26.jpg",
   },
   {
     title: "Technical Advancement",
