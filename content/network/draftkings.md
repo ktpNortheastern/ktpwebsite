@@ -1,5 +1,5 @@
 ---
-name: "DraftKings"
-logo: "/images/logos/draftkings.png"
+name: DraftKings
+logo: /images/uploads/draftkings-stacked.png
 order: 32
 ---
