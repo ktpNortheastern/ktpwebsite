@@ -3,7 +3,10 @@ function setup() {
   const book = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = book.getActiveSheet();
   headersFor(sheet);
-  PropertiesService.getScriptProperties().setProperties({
+  const settings = PropertiesService.getScriptProperties();
+  settings.setProperties({
+    // Kept on later runs so the server's copy stays valid.
+    RUSH_SCRIPT_SECRET: settings.getProperty("RUSH_SCRIPT_SECRET") || Utilities.getUuid(),
     SHEET_ID: book.getId(),
     TAB_ID: String(sheet.getSheetId()),
   });
