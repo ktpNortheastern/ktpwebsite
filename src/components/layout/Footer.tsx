@@ -18,7 +18,7 @@ const socials = [
     Icon: LinkedInIcon,
   },
   { label: "Email", href: "mailto:ktp.northeastern@gmail.com", Icon: MailIcon },
-  { label: "GitHub", href: "https://github.com/ktpNortheastern", Icon: GitHubIcon },
+  { label: "GitHub", href: "https://github.com/Kappa-Theta-Pi-Omega-Chapter", Icon: GitHubIcon },
 ];
 
 const products = [

@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: ktpNortheastern/ktpwebsite
+  repo: Kappa-Theta-Pi-Omega-Chapter/ktpwebsite
   branch: main
   auth_endpoint: api/auth
   auth_scope: public_repo
