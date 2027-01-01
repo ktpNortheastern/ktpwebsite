@@ -29,6 +29,12 @@ const HOLD = 1.6;
 const SHRINK = 2;
 const TOTAL = HOLD + SHRINK;
 
+// Home is already the current route, so navigating to it does not reset scroll.
+function returnToTop(event: { preventDefault(): void }) {
+  event.preventDefault();
+  window.scrollTo(0, 0);
+}
+
 export default function NavBar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -449,6 +455,7 @@ export default function NavBar() {
           <Link
             ref={wordmarkRef}
             href="/"
+            onNavigate={returnToTop}
             tabIndex={showGreek ? -1 : undefined}
             aria-hidden={showGreek}
             className={`block min-h-11 w-full whitespace-nowrap font-sans text-[length:var(--wordmark-fs)] font-bold leading-none text-white ${showGreek ? "pointer-events-none" : "pointer-events-auto"}`}
@@ -512,6 +519,7 @@ export default function NavBar() {
             >
               <Link
                 href="/"
+                onNavigate={returnToTop}
                 tabIndex={showGreek ? undefined : -1}
                 aria-hidden={!showGreek}
                 className={`flex min-h-11 items-center ${showGreek ? "pointer-events-auto" : "pointer-events-none"}`}
