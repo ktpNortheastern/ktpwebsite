@@ -17,7 +17,9 @@
      sits at its own natural height directly over the photo. */
   --nav-h: 68px;
   --nav-pad-x: 24px;
-  --wordmark-fs: 13vw;
+  /* Leave space for three tagline lines, the gap and the scroll hint
+     even when the window is much wider than it is tall. */
+  --wordmark-fs: min(13vw, max(3rem, 100vh - var(--nav-h) - 10.5rem));
 }
 
 @media (min-width: 768px) {
