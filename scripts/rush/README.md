@@ -26,8 +26,8 @@ Only rush chairs should have access to the production sheet and its bound script
 Name (First & last)	Northeastern email	Phone Number	Major	Current Year at Northeastern
 ```
 
-2. With that tab selected, open Extensions > Apps Script. Paste Code.gs and save it. In Project Settings add a script property named RUSH_SCRIPT_SECRET with a new random secret.
-3. Run setup and authorize it as the sheet owner. This records the spreadsheet and tab IDs and adds Submission ID and Timestamp columns for retry handling and tracking. Keep those columns with their rows.
+2. With that tab selected, open Extensions > Apps Script. Paste Code.gs and save it. If Google shows "Page Not Found", use a private window signed in to only the sheet owner's account.
+3. Run setup and authorize it as the sheet owner. This records the spreadsheet and tab IDs, creates the RUSH_SCRIPT_SECRET script property (shown in Project Settings) and adds Submission ID and Timestamp columns for retry handling and tracking. Keep those columns with their rows.
 4. Deploy a web app that runs as the owner and accepts requests without interactive sign-in. The script checks the shared secret before accessing the sheet. Keep the spreadsheet restricted.
 5. Set RUSH_SCRIPT_URL to the deployed /exec URL and RUSH_SCRIPT_SECRET to the matching value on the server. Keep both out of client code, GitHub and untrusted previews.
 6. Submit synthetic answers to the test deployment and check all columns. Confirm a retry with the same submission ID leaves one row. Before launch verify the Google Form in `src/lib/rush.ts` accepts responses. When its questions change, update the site form to match. Disable the test deployment after verification.
