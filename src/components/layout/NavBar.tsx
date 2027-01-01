@@ -24,7 +24,8 @@ const links = [
 // FLIP — two separate gsap timelines, each normalized to its own total
 // duration by ScrollTrigger's scrub over the same scroll distance — land
 // on the same scroll position instead of drifting out of sync.
-const SCROLL_DISTANCE = "+=420";
+// Finish the logo handoff before the first section snap on short phones.
+const scrollDistance = () => Math.min(420, window.innerHeight);
 const HOLD = 1.6;
 const SHRINK = 2;
 const TOTAL = HOLD + SHRINK;
@@ -212,7 +213,7 @@ export default function NavBar() {
     // element only ever fades, never scrambles.
     //
     // FADE_START_PROGRESS is where the fade begins, deliberately expressed
-    // as a fraction of the SAME progress (0–1 over SCROLL_DISTANCE) that
+    // as a fraction of the SAME progress (0–1 over scrollDistance) that
     // drives the FLIP's x/y/scale, not a separate photo-rect measurement
     // or a timer. A rect-intersection version of this fade shipped
     // earlier and was correct in isolation (verified via direct
@@ -293,7 +294,7 @@ export default function NavBar() {
         scrollTrigger: {
           trigger: "body",
           start: "top top",
-          end: SCROLL_DISTANCE,
+          end: scrollDistance,
           scrub: 0.3,
           onUpdate: (self) => updateWordmarkCorner(self.progress),
         },
@@ -372,7 +373,7 @@ export default function NavBar() {
         const st = ScrollTrigger.create({
           trigger: "body",
           start: "top top",
-          end: SCROLL_DISTANCE,
+          end: scrollDistance,
           scrub: 0.3,
           onUpdate: (self) => applyProgress(self.progress),
         });

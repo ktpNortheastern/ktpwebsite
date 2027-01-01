@@ -9,7 +9,8 @@ test("The Home logos have room to tap and the corner logo returns to the top", a
   const title = page.locator('a[href="/"][aria-hidden="false"]').first();
   expect((await title.boundingBox())!.height).toBeGreaterThanOrEqual(44);
 
-  await page.evaluate(() => window.scrollTo(0, 900));
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.evaluate(() => window.scrollTo(0, innerHeight));
   const logo = page.locator('header a[href="/"][aria-hidden="false"]');
   await expect(logo).toBeVisible();
   expect((await logo.boundingBox())!.height).toBeGreaterThanOrEqual(44);
