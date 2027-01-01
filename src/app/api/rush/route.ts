@@ -1,4 +1,4 @@
-import { phonePattern, years } from "@/lib/rush";
+import { phonePattern } from "@/lib/rush";
 
 type Entry = {
   id: string;
@@ -12,9 +12,9 @@ type Entry = {
 
 function valid(entry: Entry) {
   return entry?.website === "" &&
-    years.includes(entry.year) &&
+    typeof entry.year === "string" && entry.year.trim() !== "" && entry.year.length <= 100 &&
     typeof entry.phone === "string" && entry.phone.length <= 30 &&
-    (entry.phone === "" || new RegExp("^" + phonePattern + "$").test(entry.phone)) &&
+    new RegExp("^" + phonePattern + "$").test(entry.phone) &&
     typeof entry.major === "string" && entry.major.trim() !== "" && entry.major.length <= 120 &&
     typeof entry.id === "string" && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(entry.id) &&
     typeof entry.name === "string" && entry.name.trim() !== "" && entry.name.length <= 100 &&
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
     const response = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ secret, id, name: name.trim(), email, phone, year, major: major.trim() }),
+      body: JSON.stringify({ secret, id, name: name.trim(), email, phone, year: year.trim(), major: major.trim() }),
       signal: AbortSignal.timeout(8000),
     });
     if (response.ok) {
