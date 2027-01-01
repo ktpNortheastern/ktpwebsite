@@ -39,6 +39,16 @@ function returnToTop(event: { preventDefault(): void }) {
 export default function NavBar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const [desktop, setDesktop] = useState(false);
+
+  useIsomorphicLayoutEffect(() => {
+    const query = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setDesktop(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+
   // The gallery's canvas is navy edge-to-edge, so its nav gets the same
   // dark treatment as home (bg-navy, white text) — without the hero
   // wordmark animation itself, which stays isHome-only below.
@@ -153,7 +163,7 @@ export default function NavBar() {
   // untransformed CSS state for one frame before GSAP applies its initial
   // transform. Running synchronously before paint removes that flash.
   useIsomorphicLayoutEffect(() => {
-    if (!isHome) return;
+    if (!isHome || !desktop) return;
     const header = headerRef.current;
     const wordmarkWrapper = wordmarkWrapperRef.current;
     const wordmark = wordmarkRef.current;
@@ -414,7 +424,9 @@ export default function NavBar() {
       ScrollTrigger.refresh();
     };
     window.addEventListener("resize", onResize);
-    document.fonts?.ready?.then(() => {
+    let disposed = false;
+    document.fonts.ready.then(() => {
+      if (disposed) return;
       tl.scrollTrigger?.kill();
       tl.kill();
       tl = buildTimeline();
@@ -422,6 +434,7 @@ export default function NavBar() {
     });
 
     return () => {
+      disposed = true;
       window.removeEventListener("resize", onResize);
       tl.scrollTrigger?.kill();
       tl.kill();
@@ -433,7 +446,7 @@ export default function NavBar() {
       introTl.kill();
       gsap.set(header, { clearProps: "opacity,visibility,transform" });
     };
-  }, [isHome]);
+  }, [isHome, desktop]);
 
   return (
     <>
@@ -451,7 +464,7 @@ export default function NavBar() {
           ref={wordmarkWrapperRef}
           // z-40, below header's z-50, purely so the header (nav strip,
           // links, Rush Now) always paints on top of it.
-          className="pointer-events-none fixed inset-x-0 top-[var(--nav-h)] z-40 flex px-[var(--nav-pad-x)]"
+          className="pointer-events-none fixed inset-x-0 top-[var(--nav-h)] z-40 hidden lg:flex px-[var(--nav-pad-x)]"
         >
           <Link
             ref={wordmarkRef}
@@ -475,6 +488,15 @@ export default function NavBar() {
         } ${isDark ? "bg-navy" : "bg-white shadow-[0_4px_4px_rgba(0,0,0,0.15)]"}`}
       >
         <div className="relative">
+          {isHome && (
+            <Link
+              href="/"
+              onNavigate={returnToTop}
+              className="flex min-h-11 min-w-11 items-center font-serif text-4xl font-semibold text-white lg:hidden"
+            >
+              ΚΘΠ
+            </Link>
+          )}
           {/* Invisible geometry probe on home (buildTimeline() measures
               this element's rect to compute where the big wordmark shrinks
               to — text must stay "Kappa Theta Pi" there, matching the
@@ -486,7 +508,7 @@ export default function NavBar() {
             ref={targetRef}
             className={
               isHome
-                ? "invisible font-sans text-2xl font-bold text-white"
+                ? "invisible hidden lg:block font-sans text-2xl font-bold text-white"
                 : `font-serif text-4xl font-semibold ${isDark ? "text-white" : "text-navy"}`
             }
             aria-hidden={isHome}
@@ -516,7 +538,7 @@ export default function NavBar() {
               Semibold) instead of the Satoshi sans used elsewhere here. */}
           {isHome && (
             <div
-              className={`pointer-events-none absolute inset-0 flex items-center font-serif text-4xl font-semibold text-white transition-opacity duration-300 ease-out ${showGreek ? "opacity-100" : "opacity-0"}`}
+              className={`pointer-events-none absolute inset-0 hidden lg:flex items-center font-serif text-4xl font-semibold text-white transition-opacity duration-300 ease-out ${showGreek ? "opacity-100" : "opacity-0"}`}
             >
               <Link
                 href="/"

@@ -3,13 +3,7 @@
 import { useCallback, useRef, useState, type RefObject } from "react";
 import { gsap } from "gsap";
 import { useIsomorphicLayoutEffect } from "@/lib/useIsomorphicLayoutEffect";
-
-// Intrinsic size of /public/images/homepage.png — needed to replicate the
-// exact object-fit:cover/object-position math the real <Image> uses, so each
-// tile's grid position (and, for the moving ones, its background slice)
-// lines up pixel-for-pixel with the photo underneath.
-const IMG_W = 1440;
-const IMG_H = 961;
+import photo from "../../../public/images/homepage.png";
 
 type Direction = "up" | "down" | "left" | "right";
 type TileStatus = "entering" | "active" | "leaving";
@@ -21,14 +15,11 @@ interface ContentBox {
   yMax: number;
 }
 
-// Rectangles of the ORIGINAL photo (fractions of its width/height) known to
-// be clear of faces — the plain wall on the left, and the torsos/legs below
-// the row of heads on the right. yMin 0.3 on the wall keeps clear of the
-// home page's big "Kappa Theta Pi" wordmark, which NavBar renders full-bleed
-// over the top of this same photo.
+// Fractions of the uncropped photo. Keep both ends of each move on
+// the wall above the group or on jackets below the lowest chin.
 const SAFE_ZONES: ContentBox[] = [
-  { xMin: 0.03, xMax: 0.3, yMin: 0.3, yMax: 0.95 },
-  { xMin: 0.38, xMax: 0.95, yMin: 0.5, yMax: 0.92 },
+  { xMin: 0.02, xMax: 0.98, yMin: 0.04, yMax: 0.34 },
+  { xMin: 0.02, xMax: 0.98, yMin: 0.63, yMax: 0.98 },
 ];
 
 // How many cells are lit at once, and how many of those are movers.
@@ -81,12 +72,12 @@ interface Geometry {
   safeList: [number, number][];
 }
 
-function computeGeometry(w: number, h: number, bgUrl: string | undefined, positionX: number): Geometry {
-  const scale = Math.max(w / IMG_W, h / IMG_H);
-  const renderedW = IMG_W * scale;
-  const renderedH = IMG_H * scale;
+function computeGeometry(w: number, h: number, bgUrl: string | undefined, positionX: number, positionY: number): Geometry {
+  const scale = Math.max(w / photo.width, h / photo.height);
+  const renderedW = photo.width * scale;
+  const renderedH = photo.height * scale;
   const offsetX = (renderedW - w) * positionX;
-  const offsetY = 0; // object-top: cropped from the bottom only
+  const offsetY = (renderedH - h) * positionY;
 
   const size = pickCellSize(w);
   const cols = Math.max(1, Math.floor(w / size));
@@ -185,12 +176,10 @@ export default function HeroPhotoGrid({
       // moving tiles' background slices straight from cache instead of
       // fetching the original file a second time.
       const bgUrl = imgRef.current?.currentSrc || imgRef.current?.src;
-      // The photo's own horizontal object-position ("79% 0%" on upright phones,
-      // "50% 0%" elsewhere), so the grid always matches its crop.
-      const positionX = imgRef.current
-        ? parseFloat(getComputedStyle(imgRef.current).objectPosition) / 100
-        : 0.5;
-      const geom = computeGeometry(w, h, bgUrl, positionX);
+      // Match both percentage offsets from the responsive object-position.
+      const position = imgRef.current ? getComputedStyle(imgRef.current).objectPosition : "50% 50%";
+      const [x, y] = position.split(" ").map(value => parseFloat(value) / 100);
+      const geom = computeGeometry(w, h, bgUrl, x, y);
       geomRef.current = geom;
 
       const pool = [...geom.safeList];
