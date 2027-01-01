@@ -451,7 +451,7 @@ export default function NavBar() {
             href="/"
             tabIndex={showGreek ? -1 : undefined}
             aria-hidden={showGreek}
-            className={`block w-full whitespace-nowrap font-sans text-[length:var(--wordmark-fs)] font-bold leading-none text-white ${showGreek ? "pointer-events-none" : "pointer-events-auto"}`}
+            className={`block min-h-11 w-full whitespace-nowrap font-sans text-[length:var(--wordmark-fs)] font-bold leading-none text-white ${showGreek ? "pointer-events-none" : "pointer-events-auto"}`}
           >
             <span ref={wordmarkInnerRef} className="inline-block">
               Kappa Theta Pi
@@ -514,7 +514,7 @@ export default function NavBar() {
                 href="/"
                 tabIndex={showGreek ? undefined : -1}
                 aria-hidden={!showGreek}
-                className={showGreek ? "pointer-events-auto" : "pointer-events-none"}
+                className={`flex min-h-11 items-center ${showGreek ? "pointer-events-auto" : "pointer-events-none"}`}
               >
                 {greekRevealCount > 0 ? (
                   <ScrambleText key={greekRevealCount} text="ΚΘΠ" trigger="immediate" as="span" />
