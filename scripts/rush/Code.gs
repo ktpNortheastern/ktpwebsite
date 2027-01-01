@@ -9,17 +9,19 @@ function setup() {
   });
 }
 
+// The first five match the Google Form's response columns.
+const ANSWERS = ["Name (First & last)", "Northeastern email", "Phone Number", "Major", "Current Year at Northeastern"];
+const METADATA = ["Submission ID", "Timestamp"];
+
+// Chairs can add their own columns. Only the ones above must appear exactly once.
 function headersFor(sheet) {
   const headers = sheet.getRange(1, 1, 1, Math.max(1, sheet.getLastColumn()))
     .getValues()[0].map(value => String(value).trim());
-  const required = ["Name", "Email", "Phone", "Year", "Major"];
-  const metadata = ["Submission ID", "Timestamp"];
-  if (new Set(headers).size !== headers.length ||
-      !required.every(key => headers.includes(key)) ||
-      headers.some(key => !required.includes(key) && !metadata.includes(key))) {
+  const count = key => headers.filter(header => header === key).length;
+  if (ANSWERS.some(key => count(key) !== 1) || METADATA.some(key => count(key) > 1)) {
     throw new Error("Check the response headers in row 1");
   }
-  const missing = metadata.filter(key => !headers.includes(key));
+  const missing = METADATA.filter(key => !headers.includes(key));
   if (missing.length) {
     sheet.getRange(1, headers.length + 1, 1, missing.length).setValues([missing]);
     SpreadsheetApp.flush();
@@ -39,14 +41,9 @@ function doPost(event) {
     const sheet = SpreadsheetApp.openById(settings.getProperty("SHEET_ID"))
       .getSheetById(Number(settings.getProperty("TAB_ID")));
     const headers = headersFor(sheet);
-    const values = {
-      "Submission ID": entry.id,
-      Name: entry.name,
-      Email: entry.email,
-      Phone: entry.phone,
-      Year: entry.year,
-      Major: entry.major,
-    };
+    const answers = [entry.name, entry.email, entry.phone, entry.major, entry.year];
+    const values = { "Submission ID": entry.id };
+    ANSWERS.forEach((key, i) => values[key] = answers[i]);
 
     // A retry may arrive after a successful write whose response was lost.
     const idColumn = headers.indexOf("Submission ID") + 1;
@@ -55,15 +52,19 @@ function doPost(event) {
       .createTextFinder(entry.id).matchEntireCell(true).findNext();
     const row = sheet.getRange(existing ? existing.getRow() : last + 1, 1, 1, headers.length);
     if (!existing) {
-      // Treat applicant text as literal, even if it starts with a formula.
+      // The apostrophe keeps applicant text literal, even if it looks like a formula.
+      // The ID is ours and stays bare so a retry can always find it.
       row.setValues([headers.map(key => key === "Timestamp" ? new Date() :
-        values[key] ? "'" + values[key] : "")]);
+        key === "Submission ID" ? entry.id :
+        ANSWERS.includes(key) ? "'" + values[key] : "")]);
       SpreadsheetApp.flush();
     }
 
+    // A column formatted as plain text keeps the apostrophe as part of the value.
     const savedRow = row.getValues()[0];
     const saved = headers.every((key, i) =>
-      key === "Timestamp" ? Boolean(savedRow[i]) : savedRow[i] === values[key]);
+      key === "Timestamp" ? Boolean(savedRow[i]) :
+      !(key in values) || [values[key], "'" + values[key]].includes(savedRow[i]));
     return reply({ saved, id: entry.id });
   } finally {
     lock.releaseLock();
