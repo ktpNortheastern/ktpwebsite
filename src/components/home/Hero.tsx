@@ -129,6 +129,10 @@ export default function Hero() {
         <HeroPhotoGrid containerRef={photoRef} imgRef={photoImgRef} />
         <div className="absolute inset-0 bg-black/30" />
 
+        <h1 className="absolute inset-x-0 top-0 text-center font-sans text-[length:var(--wordmark-fs)] font-bold leading-none text-white lg:hidden">
+          Kappa Theta Pi
+        </h1>
+
         {/* Reserve the wordmark above the tagline. The space below can
             shrink down to the height needed for the scroll hint. */}
         <div
