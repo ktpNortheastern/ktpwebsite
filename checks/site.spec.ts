@@ -152,6 +152,12 @@ for (const width of [390, 768, 1024, 1440]) {
           });
           const small = await page.locator(targets).evaluateAll(measure);
           await page.getByLabel("Open menu").click();
+          // During the Home intro, fractional header translations can make a
+          // 44px link measure 43.999992px. Measure once the header reaches the top.
+          if (route === "/") {
+            const header = page.locator("header");
+            await expect.poll(() => header.evaluate(el => el.getBoundingClientRect().top)).toBe(0);
+          }
           const menu = await page.locator("header nav:visible a").evaluateAll(measure);
           if (menu.length)
             await page.screenshot({ path: test.info().outputPath("open-menu.png") });
