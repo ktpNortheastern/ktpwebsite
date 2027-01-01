@@ -104,12 +104,13 @@ export default function Statement() {
     return () => mm.revert();
   }, []);
 
+  // Scale the phone heading so the longest word fits between the gutters.
   return (
     <section
       ref={sectionRef}
       id="statement"
       data-snap-section
-      className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-navy px-6 md:h-screen md:px-[100px]"
+      className="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-navy px-6 max-md:[--text-5xl:min(3rem,12vw)] md:h-screen md:px-[100px]"
     >
       <GridBackground
         tone="light"
