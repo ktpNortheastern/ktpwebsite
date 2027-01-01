@@ -137,7 +137,7 @@ export default function SnapScrollContainer({ children }: { children: ReactNode 
         start: "top top",
         end: "max",
         snap: {
-          snapTo: (value) => {
+          snapTo: (value, trigger) => {
             const { points, pinnedRanges } = getSnapInfo();
             if (!points) return value;
 
@@ -155,6 +155,10 @@ export default function SnapScrollContainer({ children }: { children: ReactNode 
                 min = dist;
                 closest = point;
               }
+            }
+            // Let a small scroll stand when snapping would reverse it.
+            if (trigger && (closest - trigger.progress) * trigger.direction < 0) {
+              return trigger.progress;
             }
             return closest;
           },

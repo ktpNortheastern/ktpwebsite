@@ -4,7 +4,8 @@ about: A bug, design problem or content fix
 labels: []
 ---
 
-<!-- Describe the problem in your own words. If an agent drafted this, edit it down until it does. -->
+<!-- Search open and closed issues first. Group pages and widths that share a cause.
+Use a short title describing what a visitor notices. Keep measurements below. -->
 
 ## Problem
 
@@ -12,7 +13,7 @@ labels: []
 
 ## Screenshots
 
-<!-- What it looks like now, and a mock if there is one. Delete if none. -->
+<!-- Attach representative screenshots from the failing-pages artifact if available. Delete if none. -->
 
 ## What done looks like
 
@@ -20,4 +21,5 @@ labels: []
 
 ## Notes
 
-<!-- Optional. Where in the code it lives, the likely cause, ideas for a fix. Delete if empty. -->
+<!-- For CI failures, list affected pages, widths and controls, what you measured
+and what you expected, and the steps to reproduce. Link related issues. -->

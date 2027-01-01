@@ -75,7 +75,7 @@ If the command isn't found after installing, restart your terminal (or run `sour
 1. **Clone the repository:**
 
    ```bash
-   git clone <repo-url>
+   git clone https://github.com/Kappa-Theta-Pi-Omega-Chapter/ktpwebsite.git
    cd ktpwebsite
    ```
 
@@ -106,7 +106,7 @@ The dev server hot-reloads — any file changes will instantly appear in the bro
 
 ## Contributing
 
-1. **Pick an issue** from the [Issues tab](https://github.com/ktpNortheastern/ktpwebsite/issues)
+1. **Pick an issue** from the [Issues tab](https://github.com/Kappa-Theta-Pi-Omega-Chapter/ktpwebsite/issues)
 2. **Create a branch** off `main` (e.g., `feature/landing-pane` or `5-landing-pane`)
 3. **Do your work** on that branch, committing as you go
 4. **Push your branch** and open a **pull request** into `main`

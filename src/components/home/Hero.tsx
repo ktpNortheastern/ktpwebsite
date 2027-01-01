@@ -98,10 +98,12 @@ export default function Hero() {
   }, []);
 
   return (
+    // svh on upright phones: h-screen runs behind the browser's bottom bar, which
+    // hid the scroll hint. Sideways there is too little height to spare.
     <section
       ref={sectionRef}
       data-snap-section
-      className="relative flex h-screen flex-col overflow-hidden bg-navy pt-[var(--nav-h)]"
+      className="relative flex h-screen max-md:portrait:h-svh flex-col overflow-hidden bg-navy pt-[var(--nav-h)]"
     >
       {/* No spacer here — the photo starts immediately below the header,
           and NavBar's fixed wordmark overlay sits directly on top of it
@@ -109,36 +111,37 @@ export default function Hero() {
           reads this element's live rect to know whether the wordmark is
           still actually over the photo right now, rather than guessing
           from a fixed scroll-timeline fraction. */}
-      <div data-hero-photo ref={photoRef} className="relative flex-1 overflow-hidden">
+      <div
+        data-hero-photo
+        ref={photoRef}
+        className="relative flex flex-1 flex-col overflow-hidden pt-[calc(var(--wordmark-fs)+1rem)] after:h-32 after:min-h-14 md:after:h-40"
+      >
+        {/* The group stands right of center, so upright phones crop around them.
+            HeroPhotoGrid reads this position to line up its tiles. */}
         <Image
           ref={photoImgRef}
           src="/images/homepage.png"
           alt=""
           fill
           priority
-          className="object-cover object-top"
+          className="object-cover object-top max-md:portrait:object-[79%_0%]"
         />
         <HeroPhotoGrid containerRef={photoRef} imgRef={photoImgRef} />
         <div className="absolute inset-0 bg-black/30" />
 
-        {/* Anchored to the photo's own box rather than sharing space with
-            the headline, so NavBar's wordmark — confined to its own
-            natural height — never reaches far enough down to cross over
-            this text. Pulled up from bottom-16/20 to bottom-32/40 per
-            design feedback, and leading-none + a smaller gap tighten the
-            space between the two lines (most of the old gap was each
-            line's own default line-height, not the flex gap). */}
+        {/* Reserve the wordmark above the tagline. The space below can
+            shrink down to the height needed for the scroll hint. */}
         <div
           ref={taglineRef}
-          className="absolute inset-x-0 bottom-32 flex flex-col gap-0.5 px-6 font-mono text-base leading-none font-bold text-white md:bottom-40 md:px-[60px] md:text-[30px]"
+          className="relative mt-auto flex shrink-0 flex-col gap-0.5 px-6 font-mono text-base leading-none font-bold text-white md:px-[60px] md:text-[30px]"
         >
           <p>omega chapter @ northeastern university</p>
-          <p>the premiere technology fraternity in the nation</p>
+          <p>the premier technology fraternity in the nation</p>
         </div>
 
         <p
           ref={scrollHintRef}
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 will-change-transform font-mono text-sm font-bold text-white"
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap will-change-transform font-mono text-sm font-bold text-white"
         >
           vv scroll down to learn more vv
         </p>

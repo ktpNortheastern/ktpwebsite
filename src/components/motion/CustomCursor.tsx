@@ -47,7 +47,7 @@ export function CustomCursorProvider({ children }: { children: ReactNode }) {
     // Touch-primary devices have no cursor to track — `pointermove` still
     // fires on touch drags, so without this the dot would intermittently
     // jump to touch positions. Bail before attaching anything (not just
-    // hiding the dot) so there's no listener or quickTo tween running at
+    // hiding the dot) so there's no listener or position setter running at
     // all on mobile.
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
@@ -55,8 +55,8 @@ export function CustomCursorProvider({ children }: { children: ReactNode }) {
     // ever visible (toggled via opacity below), but keeping both in sync
     // avoids a jump-to-cursor when swapping between them.
     const targets = [dot, captionEl];
-    const quickX = gsap.quickTo(targets, "x", { duration: 0.25, ease: "power3" });
-    const quickY = gsap.quickTo(targets, "y", { duration: 0.25, ease: "power3" });
+    const quickX = gsap.quickSetter(targets, "x", "px");
+    const quickY = gsap.quickSetter(targets, "y", "px");
 
     const handleMove = (e: PointerEvent) => {
       quickX(e.clientX);

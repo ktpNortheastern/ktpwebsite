@@ -134,7 +134,7 @@ export default function ContactSection() {
     // block dead center with equal breathing room above and below — rather
     // than top-anchored right under the nav with all the slack stranded at
     // the bottom.
-    <section className="relative isolate flex min-h-screen flex-col justify-center bg-[#fafafa] px-6 pt-20 pb-20 md:h-screen md:px-[130px] md:pt-[110px] md:pb-[110px]">
+    <section className="relative isolate flex min-h-screen flex-col justify-center bg-[#fafafa] px-6 pt-20 pb-20 md:px-[130px]">
       {/* Much lighter than the default — this page's own frosted form
           container (see below) already carries the visual weight, so
           the grid only needs to read as a faint texture behind it. */}
@@ -175,7 +175,7 @@ export default function ContactSection() {
               type="text"
               value={name}
               onChange={(e) => updateField(setName)(e.target.value)}
-              className="w-full bg-transparent pb-2 font-sans text-lg text-black focus:outline-none"
+              className="w-full max-sm:min-h-11 bg-transparent pb-2 font-sans text-lg text-black focus:outline-none"
             />
           </Field>
 
@@ -184,7 +184,7 @@ export default function ContactSection() {
               type="email"
               value={email}
               onChange={(e) => updateField(setEmail)(e.target.value)}
-              className="w-full bg-transparent pb-2 font-sans text-lg text-black focus:outline-none"
+              className="w-full max-sm:min-h-11 bg-transparent pb-2 font-sans text-lg text-black focus:outline-none"
             />
           </Field>
 
@@ -217,7 +217,7 @@ export default function ContactSection() {
           <button
             type="submit"
             disabled={!canSubmit}
-            className="group relative z-10 inline-flex items-center gap-[2px] font-mono text-base disabled:pointer-events-none disabled:opacity-40"
+            className="group relative z-10 inline-flex max-sm:min-h-11 items-center gap-[2px] font-mono text-base disabled:pointer-events-none disabled:opacity-40"
           >
             <span className="relative overflow-hidden bg-navy px-3 py-1.5 text-white">
               <span className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">

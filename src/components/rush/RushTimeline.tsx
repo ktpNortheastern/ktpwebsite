@@ -8,8 +8,6 @@ import type { RushEvent } from "@/components/rush/RushEventCard";
 
 type RushTimelineProps = {
   events: RushEvent[];
-  applicationsDue: string;
-  applyUrl: string;
 };
 
 /**
@@ -20,8 +18,8 @@ type RushTimelineProps = {
  * cards. Once the scrub finishes, the pin releases and the footer
  * (RushPage's only sibling) is what's already sitting right below.
  *
- * pt/pb match ContactSection's exactly (pt-20/pb-20, md:pt-[110px]/
- * md:pb-[110px]) with the same `justify-center` — Contact's own comment
+ * pt and pb are equal, like ContactSection's (pt-20/pb-20, lg:pt-[110px]/
+ * lg:pb-[110px]) with the same `justify-center` — Contact's own comment
  * covers why: matched top/bottom padding is what makes centering's
  * leftover space split evenly, landing the block dead center with equal
  * breathing room above and below instead of top-heavy.
@@ -38,8 +36,20 @@ type RushTimelineProps = {
  * `lg:items-start` on the inner row then just top-aligns both columns to
  * that shared, already-centered block instead of re-centering either.
  */
-export default function RushTimeline({ events, applicationsDue, applyUrl }: RushTimelineProps) {
+export default function RushTimeline({ events }: RushTimelineProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  if (events.length === 0) {
+    return (
+      <section
+        data-snap-section
+        className="relative isolate grid min-h-svh place-items-center bg-[#fafafa] px-6 py-20 text-center"
+      >
+        <GridBackground />
+        <RushHeader />
+      </section>
+    );
+  }
 
   // The plain div is what React adds and removes. Pinning wraps the
   // section in a GSAP spacer div that React doesn't know about, so if the
@@ -57,13 +67,8 @@ export default function RushTimeline({ events, applicationsDue, applyUrl }: Rush
             to read as a faint texture behind them. */}
         <GridBackground maxAlpha={0.035} />
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-x-16">
-          {/* w-fit + shrink-0, not a fixed px width — sized to whatever
-              "( FALL 2026 RUSH SCHEDULE )" actually needs to stay on one
-              line, so the schedule column (flex-1, below) picks up exactly
-              the rest of the row instead of either column leaving dead
-              space before the section's own right padding. */}
           <div className="lg:w-fit lg:shrink-0">
-            <RushHeader applicationsDue={applicationsDue} applyUrl={applyUrl} />
+            <RushHeader />
           </div>
           <RushScheduleTrack events={events} sectionRef={sectionRef} />
         </div>

@@ -24,10 +24,17 @@ const links = [
 // FLIP — two separate gsap timelines, each normalized to its own total
 // duration by ScrollTrigger's scrub over the same scroll distance — land
 // on the same scroll position instead of drifting out of sync.
-const SCROLL_DISTANCE = "+=420";
+// Finish the logo handoff before the first section snap on short phones.
+const scrollDistance = () => Math.min(420, window.innerHeight);
 const HOLD = 1.6;
 const SHRINK = 2;
 const TOTAL = HOLD + SHRINK;
+
+// Home is already the current route, so navigating to it does not reset scroll.
+function returnToTop(event: { preventDefault(): void }) {
+  event.preventDefault();
+  window.scrollTo(0, 0);
+}
 
 export default function NavBar() {
   const pathname = usePathname();
@@ -206,7 +213,7 @@ export default function NavBar() {
     // element only ever fades, never scrambles.
     //
     // FADE_START_PROGRESS is where the fade begins, deliberately expressed
-    // as a fraction of the SAME progress (0–1 over SCROLL_DISTANCE) that
+    // as a fraction of the SAME progress (0–1 over scrollDistance) that
     // drives the FLIP's x/y/scale, not a separate photo-rect measurement
     // or a timer. A rect-intersection version of this fade shipped
     // earlier and was correct in isolation (verified via direct
@@ -287,7 +294,7 @@ export default function NavBar() {
         scrollTrigger: {
           trigger: "body",
           start: "top top",
-          end: SCROLL_DISTANCE,
+          end: scrollDistance,
           scrub: 0.3,
           onUpdate: (self) => updateWordmarkCorner(self.progress),
         },
@@ -366,7 +373,7 @@ export default function NavBar() {
         const st = ScrollTrigger.create({
           trigger: "body",
           start: "top top",
-          end: SCROLL_DISTANCE,
+          end: scrollDistance,
           scrub: 0.3,
           onUpdate: (self) => applyProgress(self.progress),
         });
@@ -449,9 +456,10 @@ export default function NavBar() {
           <Link
             ref={wordmarkRef}
             href="/"
+            onNavigate={returnToTop}
             tabIndex={showGreek ? -1 : undefined}
             aria-hidden={showGreek}
-            className={`block w-full whitespace-nowrap font-sans text-[length:var(--wordmark-fs)] font-bold leading-none text-white ${showGreek ? "pointer-events-none" : "pointer-events-auto"}`}
+            className={`block min-h-11 w-full whitespace-nowrap font-sans text-[length:var(--wordmark-fs)] font-bold leading-none text-white ${showGreek ? "pointer-events-none" : "pointer-events-auto"}`}
           >
             <span ref={wordmarkInnerRef} className="inline-block">
               Kappa Theta Pi
@@ -484,7 +492,7 @@ export default function NavBar() {
             aria-hidden={isHome}
           >
             {!isHome && (
-              <Link href="/">
+              <Link href="/" className="flex min-h-11 min-w-11 items-center">
                 <ScrambleText as="span" text="ΚΘΠ" trigger="immediate" />
               </Link>
             )}
@@ -512,9 +520,10 @@ export default function NavBar() {
             >
               <Link
                 href="/"
+                onNavigate={returnToTop}
                 tabIndex={showGreek ? undefined : -1}
                 aria-hidden={!showGreek}
-                className={showGreek ? "pointer-events-auto" : "pointer-events-none"}
+                className={`flex min-h-11 min-w-11 items-center ${showGreek ? "pointer-events-auto" : "pointer-events-none"}`}
               >
                 {greekRevealCount > 0 ? (
                   <ScrambleText key={greekRevealCount} text="ΚΘΠ" trigger="immediate" as="span" />
@@ -552,7 +561,7 @@ export default function NavBar() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="flex h-8 w-8 flex-col items-center justify-center gap-1.5 lg:hidden"
+          className="flex size-11 flex-col items-center justify-center gap-1.5 lg:hidden"
         >
           <span
             className={`h-px w-6 transition-transform duration-200 ${isDark ? "bg-white" : "bg-black"} ${open ? "translate-y-[3.5px] rotate-45" : ""}`}
@@ -564,7 +573,7 @@ export default function NavBar() {
 
         {open && (
           <nav
-            className={`absolute top-full left-0 flex w-full flex-col gap-6 px-6 py-8 lg:hidden ${
+            className={`absolute top-full left-0 flex w-full flex-col gap-2 px-6 py-6 lg:hidden ${
               isDark ? "bg-navy" : "bg-white shadow-[0_4px_4px_rgba(0,0,0,0.15)]"
             }`}
           >
@@ -573,12 +582,17 @@ export default function NavBar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className={`font-sans text-lg transition-colors duration-200 ${isDark ? "text-white hover:text-white/70" : "text-black hover:text-black/70"}`}
+                className={`flex min-h-11 items-center font-sans text-lg transition-colors duration-200 ${isDark ? "text-white hover:text-white/70" : "text-black hover:text-black/70"}`}
               >
                 {link.label}
               </Link>
             ))}
-            <Button href="/rush" variant={isDark ? "light" : "dark"} className="self-start">
+            <Button
+              href="/rush"
+              variant={isDark ? "light" : "dark"}
+              className="self-start"
+              onClick={() => setOpen(false)}
+            >
               Rush Now
             </Button>
           </nav>

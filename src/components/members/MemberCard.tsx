@@ -79,7 +79,7 @@ export default function MemberCard({
       }}
     >
       {role && (
-        <p className="line-clamp-2 shrink-0 text-center font-sans text-sm leading-tight font-medium uppercase text-black sm:truncate sm:text-base">
+        <p className="shrink-0 wrap-anywhere text-center font-sans text-sm leading-tight font-medium uppercase text-black sm:text-base">
           {role}
         </p>
       )}
@@ -89,6 +89,7 @@ export default function MemberCard({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             ref={checkAlreadyFailed}
+            loading="lazy"
             src={photo}
             alt={name}
             onError={() => setPhotoFailed(true)}
@@ -102,7 +103,7 @@ export default function MemberCard({
 
       <div className="absolute inset-x-3 bottom-2 flex flex-col bg-gradient-to-t from-navy from-20% to-transparent px-2 pt-8 pb-2">
         <div className="flex items-start justify-between gap-2">
-          <figcaption className="line-clamp-2 font-sans text-base leading-tight font-medium text-white sm:truncate">
+          <figcaption className="wrap-anywhere font-sans text-base leading-tight font-medium text-white">
             {name}
             {greekLetter ? ` ${greekLetter}` : ""}
           </figcaption>
@@ -136,8 +137,8 @@ export default function MemberCard({
             row can't transition in on mount. */}
         {hasLinks && (
           <div
-            className={`flex items-center gap-3 overflow-hidden transition-[max-height,margin-top,opacity] duration-200 ease-out ${
-              revealed ? "mt-2 max-h-6 opacity-100" : "mt-0 max-h-0 opacity-0"
+            className={`flex items-center gap-3 overflow-hidden transition-[max-height,margin-top,margin-bottom,opacity] duration-200 ease-out max-sm:-mx-2 max-sm:gap-0 max-sm:*:grid max-sm:*:size-11 max-sm:*:place-items-center ${
+              revealed ? "mt-2 max-h-6 opacity-100 max-sm:mt-0 max-sm:-mb-3 max-sm:max-h-11" : "mt-0 max-h-0 opacity-0"
             }`}
           >
             {linkedin && (
