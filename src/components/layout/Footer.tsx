@@ -21,11 +21,6 @@ const socials = [
   { label: "GitHub", href: "https://github.com/Kappa-Theta-Pi-Omega-Chapter", Icon: GitHubIcon },
 ];
 
-const products = [
-  { label: "Omega Chapter Website", href: "#" },
-  { label: "Omega Chapter App", href: "#" },
-];
-
 const resources = [
   { label: "Nationals Website", href: "https://www.kappathetapi.org/" },
   { label: "History", href: "https://www.kappathetapi.org/about/history" },
@@ -61,7 +56,6 @@ export default function Footer() {
         <div className="flex flex-wrap gap-16">
           <FooterColumn title="Navigation" items={navigation} />
           <FooterSocials items={socials} />
-          <FooterColumn title="Products" items={products} />
           <FooterColumn title="Resources" items={resources} />
         </div>
       </div>
