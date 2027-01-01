@@ -191,6 +191,7 @@ for (const width of [390, 768, 1024, 1440]) {
     }
     test("navigation from /rush", async ({ page }) => {
       await page.goto("/rush");
+      await expect(page.locator('footer a[href="#"]'), "Footer links should lead somewhere").toHaveCount(0);
       const menu = page.getByLabel("Open menu");
       const links = page.locator("header nav:visible a");
       if (width < 1024) await menu.click();
