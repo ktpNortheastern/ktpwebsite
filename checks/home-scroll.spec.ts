@@ -11,7 +11,11 @@ test("Small scrolls on Home keep their progress and a larger scroll still snaps"
   await page.waitForTimeout(1600);
   expect(await page.evaluate(() => scrollY)).toBeGreaterThan(0);
 
-  await page.mouse.wheel(0, 550);
+  // Model a continuous wheel gesture across frames, ending short of the section.
+  for (let i = 0; i < 3; i++) {
+    await page.mouse.wheel(0, 180);
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+  }
   const welcome = page.locator("#presidential-welcome");
   await expect.poll(() => welcome.evaluate(el => Math.abs(el.getBoundingClientRect().top)))
     .toBeLessThan(2);
