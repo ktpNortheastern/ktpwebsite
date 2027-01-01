@@ -8,6 +8,7 @@ import type { RushEvent } from "@/components/rush/RushEventCard";
 
 type RushTimelineProps = {
   events: RushEvent[];
+  formReady: boolean;
 };
 
 /**
@@ -36,7 +37,7 @@ type RushTimelineProps = {
  * `lg:items-start` on the inner row then just top-aligns both columns to
  * that shared, already-centered block instead of re-centering either.
  */
-export default function RushTimeline({ events }: RushTimelineProps) {
+export default function RushTimeline({ events, formReady }: RushTimelineProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   if (events.length === 0) {
@@ -46,7 +47,7 @@ export default function RushTimeline({ events }: RushTimelineProps) {
         className="relative isolate grid min-h-svh place-items-center bg-[#fafafa] px-6 py-20 text-center"
       >
         <GridBackground />
-        <RushHeader />
+        <RushHeader formReady={formReady} />
       </section>
     );
   }
@@ -68,7 +69,7 @@ export default function RushTimeline({ events }: RushTimelineProps) {
         <GridBackground maxAlpha={0.035} />
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:gap-x-16">
           <div className="lg:w-fit lg:shrink-0">
-            <RushHeader />
+            <RushHeader formReady={formReady} />
           </div>
           <RushScheduleTrack events={events} sectionRef={sectionRef} />
         </div>

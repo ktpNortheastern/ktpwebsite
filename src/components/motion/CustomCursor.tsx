@@ -85,7 +85,7 @@ export function CustomCursorProvider({ children }: { children: ReactNode }) {
           ScrollSmoother's transformed #smooth-content; don't move it inside. */}
       <div
         ref={dotRef}
-        className="pointer-events-none fixed top-0 left-0 z-[100] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white mix-blend-difference transition-[width,height,opacity] duration-200"
+        className="pointer-events-none [body:has(dialog[open])_&]:hidden fixed top-0 left-0 z-[100] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white mix-blend-difference transition-[width,height,opacity] duration-200"
         style={{
           opacity: ready && state !== "caption" ? 1 : 0,
           width: isSmall ? HOVER_SIZE : DEFAULT_SIZE,
@@ -94,7 +94,7 @@ export function CustomCursorProvider({ children }: { children: ReactNode }) {
       />
       <div
         ref={captionRef}
-        className="pointer-events-none fixed top-0 left-0 z-[100] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-black px-3 py-1.5 font-mono text-base font-bold text-white transition-opacity duration-200"
+        className="pointer-events-none [body:has(dialog[open])_&]:hidden fixed top-0 left-0 z-[100] -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-black px-3 py-1.5 font-mono text-base font-bold text-white transition-opacity duration-200"
         style={{ opacity: ready && state === "caption" ? 1 : 0 }}
       >
         <ScrambleText key={caption} text={caption} trigger="immediate" />

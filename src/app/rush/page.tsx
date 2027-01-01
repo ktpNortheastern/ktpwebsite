@@ -9,5 +9,8 @@ export const metadata: Metadata = {
 
 export default function RushPage() {
   const events = getCollection<RushEvent>("rush-events");
-  return <RushTimeline events={events} />;
+  // Read at build time. Without a sheet, the button opens the Google Form.
+  const formReady = Boolean(process.env.RUSH_SCRIPT_URL && process.env.RUSH_SCRIPT_SECRET);
+
+  return <RushTimeline events={events} formReady={formReady} />;
 }
