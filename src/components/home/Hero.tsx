@@ -117,12 +117,15 @@ export default function Hero() {
         className="relative flex flex-1 flex-col overflow-hidden pt-[calc(var(--wordmark-fs)+1rem)] after:h-32 after:min-h-14 md:after:h-40"
       >
         {/* The group stands right of center, so upright phones crop around them.
-            HeroPhotoGrid reads this position to line up its tiles. */}
+            HeroPhotoGrid reads this position to line up its tiles.
+            Cover needs at least the photo height times 1440/961 in width.
+            The photo starts below the 68px header. */}
         <Image
           ref={photoImgRef}
           src="/images/homepage.png"
           alt=""
           fill
+          sizes="(max-width: 767px) and (orientation: portrait) max(100vw, 150svh - 102px), max(100vw, 150vh - 102px)"
           priority
           className="object-cover object-top max-md:portrait:object-[79%_0%]"
         />
