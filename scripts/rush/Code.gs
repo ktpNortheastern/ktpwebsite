@@ -32,11 +32,27 @@ function headersFor(sheet) {
   return headers.concat(missing);
 }
 
+// Match /api/rush. The server checks the honeypot and leaves it out of this request.
+function validEntry(entry) {
+  const required = (value, limit) =>
+    typeof value === "string" && value.length <= limit && value.trim() !== "";
+  return required(entry.id, 36) && /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(entry.id) &&
+    required(entry.name, 100) && required(entry.major, 120) && required(entry.year, 100) &&
+    required(entry.email, 254) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry.email) &&
+    required(entry.phone, 30) && /^\+?(?:[ ().-]*[0-9]){7,15}[ ().-]*$/.test(entry.phone);
+}
+
 function doPost(event) {
   const settings = PropertiesService.getScriptProperties();
   const secret = settings.getProperty("RUSH_SCRIPT_SECRET");
-  const entry = JSON.parse(event.postData.contents);
-  if (!secret || entry.secret !== secret) return reply({ saved: false });
+  let entry;
+  try {
+    entry = JSON.parse(event?.postData?.contents);
+  } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
+    return reply({ saved: false });
+  }
+  if (!secret || entry?.secret !== secret || !validEntry(entry)) return reply({ saved: false });
 
   const lock = LockService.getScriptLock();
   lock.waitLock(5000);
