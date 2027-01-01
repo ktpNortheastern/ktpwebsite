@@ -17,7 +17,7 @@ const PILLARS = [
     title: "Professional Development",
     body:
       "Through events like interview training, resume building, one-on-one mentorship, private company recruiting, and more, KTP aims to prepare members for success in any technology-related career. We take pride in developing the tech leaders of the future.",
-    image: "/images/uploads/img-26.jpg",
+    image: "/images/uploads/gallery-05.jpg",
   },
   {
     title: "Technical Advancement",
