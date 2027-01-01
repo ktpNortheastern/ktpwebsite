@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import photo from "../../../public/images/homepage.png";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useCursor } from "@/components/motion/CustomCursor";
@@ -114,23 +115,21 @@ export default function Hero() {
       <div
         data-hero-photo
         ref={photoRef}
-        className="relative flex flex-1 flex-col overflow-hidden lg:pt-[calc(var(--wordmark-fs)+1rem)] after:h-32 after:min-h-14 md:after:h-40"
+        className="relative flex flex-1 flex-col overflow-hidden lg:pt-[calc(var(--wordmark-fs)+1rem)] after:h-32 after:min-h-14 md:after:h-40 max-lg:landscape:after:h-14 lg:after:h-[clamp(3.5rem,25vh-4rem,10rem)]"
       >
-        {/* The group stands right of center, so upright phones crop around them.
-            HeroPhotoGrid reads this position to line up its tiles.
-            Cover needs at least the photo height times 1440/961 in width.
-            The photo starts below the 68px header. */}
+        {/* A 3:2 photo covering the area below the 68px navbar needs
+            at least 1.5 times that area's height in source width. */}
         <Image
           ref={photoImgRef}
-          src="/images/homepage.png"
+          src={photo}
           alt=""
           fill
           sizes="(max-width: 767px) and (orientation: portrait) max(100vw, 150svh - 102px), max(100vw, 150vh - 102px)"
           priority
-          className="object-cover object-top max-md:portrait:object-[79%_0%]"
+          className="object-cover object-[50%_45%] max-md:portrait:object-[54%_50%] max-lg:landscape:object-[50%_75%]"
         />
         <HeroPhotoGrid containerRef={photoRef} imgRef={photoImgRef} />
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-linear-to-b from-black/50 via-black/15 to-black/60" />
 
         {/* Reserve room for the desktop wordmark. The space below can
             shrink down to the height needed for the scroll hint. */}
