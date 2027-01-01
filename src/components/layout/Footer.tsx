@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import ScrambleText from "@/components/motion/ScrambleText";
 
 const navigation = [
@@ -27,7 +28,13 @@ const resources = [
   { label: "Official Merch", href: "https://ktpmerch.com/Ktpmerch/shop/home" },
 ];
 
+const subscribe = () => () => {};
+
 export default function Footer() {
+  // Pages are built ahead of time, so the year is read in the browser to stay
+  // current without a redeploy.
+  const year = useSyncExternalStore(subscribe, () => new Date().getFullYear(), () => null);
+
   return (
     <footer className="bg-black px-6 py-16 text-white md:px-[130px]">
       <div className="flex flex-wrap justify-between gap-12">
@@ -60,7 +67,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="mt-16 flex flex-wrap justify-between font-mono text-xs text-white/50">
-        <p>© 2026 Kappa Theta Pi Omega Chapter. All rights reserved.</p>
+        <p>© {year} Kappa Theta Pi Omega Chapter. All rights reserved.</p>
       </div>
     </footer>
   );
