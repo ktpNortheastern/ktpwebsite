@@ -145,7 +145,7 @@ function ProjectShowcase() {
     // "Previous Merch" heading peeking in at the bottom as a cue that
     // there's more below, rather than the fold landing exactly on the box's
     // edge.
-    <div className="flex w-full flex-col items-start gap-10 px-6 md:flex-row md:justify-between md:px-[130px]">
+    <div className="flex w-full flex-col items-start gap-10 px-6 md:px-[130px] lg:flex-row lg:justify-between">
       {/* The border stays crisp on the container itself; the frosted
           fill (bg-white/60 + a light backdrop-blur-sm, not the rush
           cards' -md, since this box's photo already carries plenty of
@@ -155,12 +155,12 @@ function ProjectShowcase() {
           as a soft glass panel inside a defined frame rather than a
           flat rectangle cutting off — solid enough through the middle
           (60%) that the caption text stays fully readable. */}
-      <div className="relative flex w-full flex-col gap-7 border border-black/20 p-5 md:h-[420px] md:w-[579px]">
+      <div className="relative flex w-full flex-col gap-7 border border-black/20 p-5 lg:min-h-[420px] lg:w-[579px]">
         <span
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-white/60 backdrop-blur-sm [mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_at_center,black_60%,transparent_100%)]"
         />
-        <div className="relative z-10 aspect-[4/3] min-h-0 w-full overflow-hidden md:aspect-auto md:flex-1">
+        <div className="relative z-10 aspect-[4/3] min-h-0 w-full overflow-hidden lg:aspect-auto lg:min-h-40 lg:flex-1">
           <FeaturedImage key={active.slug} src={active.image} />
         </div>
         <div className="relative z-10">
@@ -168,7 +168,7 @@ function ProjectShowcase() {
         </div>
       </div>
 
-      <div className="flex w-full flex-col md:w-[529px]">
+      <div className="flex w-full flex-col lg:w-[529px]">
         {PROJECT_TABS.map((project) => (
           <TabRow
             key={project.slug}
