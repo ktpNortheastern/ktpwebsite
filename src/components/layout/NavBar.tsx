@@ -492,7 +492,7 @@ export default function NavBar() {
             aria-hidden={isHome}
           >
             {!isHome && (
-              <Link href="/">
+              <Link href="/" className="flex min-h-11 min-w-11 items-center">
                 <ScrambleText as="span" text="ΚΘΠ" trigger="immediate" />
               </Link>
             )}
@@ -523,7 +523,7 @@ export default function NavBar() {
                 onNavigate={returnToTop}
                 tabIndex={showGreek ? undefined : -1}
                 aria-hidden={!showGreek}
-                className={`flex min-h-11 items-center ${showGreek ? "pointer-events-auto" : "pointer-events-none"}`}
+                className={`flex min-h-11 min-w-11 items-center ${showGreek ? "pointer-events-auto" : "pointer-events-none"}`}
               >
                 {greekRevealCount > 0 ? (
                   <ScrambleText key={greekRevealCount} text="ΚΘΠ" trigger="immediate" as="span" />
