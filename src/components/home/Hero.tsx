@@ -114,7 +114,7 @@ export default function Hero() {
       <div
         data-hero-photo
         ref={photoRef}
-        className="relative flex flex-1 flex-col overflow-hidden pt-[calc(var(--wordmark-fs)+1rem)] after:h-32 after:min-h-14 md:after:h-40"
+        className="relative flex flex-1 flex-col overflow-hidden lg:pt-[calc(var(--wordmark-fs)+1rem)] after:h-32 after:min-h-14 md:after:h-40"
       >
         {/* The group stands right of center, so upright phones crop around them.
             HeroPhotoGrid reads this position to line up its tiles.
@@ -132,11 +132,7 @@ export default function Hero() {
         <HeroPhotoGrid containerRef={photoRef} imgRef={photoImgRef} />
         <div className="absolute inset-0 bg-black/30" />
 
-        <h1 className="absolute inset-x-0 top-0 text-center font-sans text-[length:var(--wordmark-fs)] font-bold leading-none text-white lg:hidden">
-          Kappa Theta Pi
-        </h1>
-
-        {/* Reserve the wordmark above the tagline. The space below can
+        {/* Reserve room for the desktop wordmark. The space below can
             shrink down to the height needed for the scroll hint. */}
         <div
           ref={taglineRef}
