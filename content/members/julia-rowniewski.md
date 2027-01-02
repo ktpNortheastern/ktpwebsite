@@ -6,6 +6,6 @@ major: Cyber + PPE
 classYear: "29"
 class: executive-board
 status: Active
-role: ""
+role: VP Professional Development
 linkedin: https://www.linkedin.com/in/julia-rowniewski-b54a8b240/
 ---
